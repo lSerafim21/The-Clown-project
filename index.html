@@ -4735,7 +4735,7 @@ function loop(now){
       {const ddx=tp.x-pl.position.x,ddz=tp.z-pl.position.z,sy=Math.sin(camYaw),cy=Math.cos(camYaw);$('arrow').style.transform='rotate('+Math.atan2(-ddx*cy+ddz*sy,ddx*sy+ddz*cy)*180/Math.PI+'deg)';}
       {const _d=Math.round(Math.hypot(tp.x-pl.position.x,tp.z-pl.position.z))+' m',_e=$('dist');if(_e._v!==_d){_e._v=_d;_e.textContent=_d;}}
     }
-  }else if(state!=='wat'&&state!=='watcut'&&state!=='phx'&&state!=='phxcut'){pl.rotation.y+=dt*0.9;jy=0;jv=0;air=false;pl.position.y=0;pu.sh.position.y=0.02;pu.sh.scale.setScalar(1);}
+  }else if(state!=='wat'&&state!=='watcut'&&state!=='phx'&&state!=='phxcut'&&state!=='ser'){pl.rotation.y+=dt*0.9;jy=0;jv=0;air=false;pl.position.y=0;pu.sh.position.y=0.02;pu.sh.scale.setScalar(1);}
   for(let i=fx.length-1;i>=0;i--){
     const f=fx[i];f.t+=dt;const p=f.t/f.dur;
     if(p>=1){scene.remove(f.m);f.m.material.dispose();fx.splice(i,1);continue;}
