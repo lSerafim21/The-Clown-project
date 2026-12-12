@@ -4193,7 +4193,7 @@ let ox=0,oy=0,pid=null;
 let lid=null,lx=0,ly=0;
 const sw=()=>document.documentElement.classList.contains('rot')?innerHeight:innerWidth;
 window.addEventListener('pointerdown',e=>{
-  if((state!=='play'&&state!=='wat'&&state!=='phx')||e.pointerType==='mouse')return;
+  if((state!=='play'&&state!=='wat'&&state!=='phx'&&state!=='ser')||e.pointerType==='mouse')return;
   const q=pt(e);
   if(q.x>sw()*0.5){if(lid===null){lid=e.pointerId;lx=q.x;ly=q.y;}return;}
   if(pid!==null)return;
