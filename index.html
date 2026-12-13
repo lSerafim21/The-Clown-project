@@ -259,15 +259,23 @@ function rTex(){
   return new THREE.CanvasTexture(c);
 }
 
-const SKINS=[{id:'pastel',n:'Pastel',c:0},{id:'prata',n:'Prata',c:0},{id:'clown',n:'Palhaço',c:0},{id:'menina',n:'Menina',c:3},{id:'bigode',n:'Bigodão',c:6},{id:'soldado',n:'Soldada',c:10},{id:'tapa',n:'Tapa-olho',c:15},{id:'ninja',n:'Sombra',c:18},{id:'cyber',n:'Neon',c:20},{id:'astro',n:'Astronauta',c:24},{id:'dj',n:'DJ Beat',c:28},{id:'rock',n:'Roqueira',c:30},{id:'caub',n:'Caubói',c:34},{id:'rei',n:'Rei Dourado',c:40},{id:'zumbi',n:'Zumbi',c:44},{id:'robo',n:'Robô',c:50},{id:'dino',n:'Dino',c:55},{id:'viking',n:'Viking',c:60},{id:'frieren',n:'Frieren',c:45},{id:'tung',n:'Tung Tung Sahur',c:50},{id:'astolfo',n:'Astolfo',c:35},{id:'astolfoc',n:'Astolfo Coelhinho',c:38},{id:'azarel',n:'Azarel',c:55},{id:'cleiton',n:'Cleiton',c:20},{id:'indilili',n:'Indilili',c:20},{id:'yumi',n:'Yumi',c:40},{id:'ele',n:'L',c:25},{id:'deusap',n:'Deusa do Pastel',c:50},{id:'osvaldo',n:'Osvaldo',c:40},{id:'pablo',n:'Pablo',c:30},{id:'algail',n:'Algail',c:45},{id:'lostbro',n:'Lost Brother',c:60},{id:'benal1',n:'Enaldinho',c:0,g:1},{id:'bcomedor',n:'Devorador (de quatro)',c:0,g:1},{id:'bshark',n:'Los Tralalelitos',c:0,g:1},{id:'cavnobre',n:'Cavaleiro Nobre',c:0,g:1},{id:'mbappe',n:'Mbappé',c:30},{id:'paqueta',n:'Paquetá',c:30},{id:'fmaid',n:'Maid Lilás',c:35},{id:'fidol',n:'Idol Pastel',c:40},{id:'fsailor',n:'Marinheirinho',c:30},{id:'fgoth',n:'Gótico Fofo',c:45},{id:'fneko',n:'Neko Boy',c:38},{id:'fsakura',n:'Sakura Boy',c:42},{id:'fprince',n:'Príncipe Rosa',c:50},{id:'fangel',n:'Anjinho',c:48},{id:'guarda6',n:'Guardinha Rodada 6',c:45},{id:'alien',n:'Alien Cosita',c:40},{id:'renegado',n:'Cavaleiro Renegado',c:60},{id:'dama',n:'Dama do Leque',c:55},{id:'oni',n:'Máscara Oni',c:55},{id:'ronin',n:'Ronin',c:45},{id:'ninja',n:'Ninja Sombra',c:50},{id:'samuraioni',n:'Samurai Oni',c:60},{id:'pistoleiro',n:'Pistoleiro Fantasma',c:45},{id:'atleta',n:'Atleta Verde',c:40},{id:'gravata',n:'Gravata Preta',c:40},{id:'bobverde',n:'Bob Verde',c:40},{id:'agente',n:'Agente Sobrevivente',c:55},{id:'athena',n:'Athena',c:0,g:1}];
+const SKINS=[{id:'pastel',n:'Pastel',c:0},{id:'prata',n:'Prata',c:0},{id:'clown',n:'Palhaço',c:0},{id:'menina',n:'Menina',c:3},{id:'bigode',n:'Bigodão',c:6},{id:'soldado',n:'Soldada',c:10},{id:'tapa',n:'Tapa-olho',c:15},{id:'ninja',n:'Sombra',c:18},{id:'cyber',n:'Neon',c:20},{id:'astro',n:'Astronauta',c:24},{id:'dj',n:'DJ Beat',c:28},{id:'rock',n:'Roqueira',c:30},{id:'caub',n:'Caubói',c:34},{id:'rei',n:'Rei Dourado',c:40},{id:'zumbi',n:'Zumbi',c:44},{id:'robo',n:'Robô',c:50},{id:'dino',n:'Dino',c:55},{id:'viking',n:'Viking',c:60},{id:'frieren',n:'Frieren',c:45},{id:'tung',n:'Tung Tung Sahur',c:50},{id:'astolfo',n:'Astolfo',c:35},{id:'astolfoc',n:'Astolfo Coelhinho',c:38},{id:'azarel',n:'Azarel',c:55},{id:'cleiton',n:'Cleiton',c:20},{id:'indilili',n:'Indilili',c:20},{id:'yumi',n:'Yumi',c:40},{id:'ele',n:'L',c:25},{id:'deusap',n:'Deusa do Pastel',c:50},{id:'osvaldo',n:'Osvaldo',c:40},{id:'pablo',n:'Pablo',c:30},{id:'algail',n:'Algail',c:45},{id:'lostbro',n:'Lost Brother',c:60},{id:'benal1',n:'Enaldinho',c:0,g:1},{id:'bcomedor',n:'Devorador (de quatro)',c:0,g:1},{id:'bshark',n:'Los Tralalelitos',c:0,g:1},{id:'cavnobre',n:'Cavaleiro Nobre',c:0,g:1},{id:'mbappe',n:'Mbappé',c:30},{id:'paqueta',n:'Paquetá',c:30},{id:'fmaid',n:'Maid Lilás',c:35},{id:'fidol',n:'Idol Pastel',c:40},{id:'fsailor',n:'Marinheirinho',c:30},{id:'fgoth',n:'Gótico Fofo',c:45},{id:'fneko',n:'Neko Boy',c:38},{id:'fsakura',n:'Sakura Boy',c:42},{id:'fprince',n:'Príncipe Rosa',c:50},{id:'fangel',n:'Anjinho',c:48},{id:'guarda6',n:'Guardinha Rodada 6',c:45},{id:'alien',n:'Alien Cosita',c:40},{id:'renegado',n:'Cavaleiro Renegado',c:60},{id:'dama',n:'Dama do Leque',c:55},{id:'oni',n:'Máscara Oni',c:55},{id:'ronin',n:'Ronin',c:45},{id:'ninja',n:'Ninja Sombra',c:50},{id:'samuraioni',n:'Samurai Oni',c:60},{id:'pistoleiro',n:'Pistoleiro Fantasma',c:45},{id:'atleta',n:'Atleta Verde',c:40},{id:'gravata',n:'Gravata Preta',c:40},{id:'bobverde',n:'Bob Verde',c:40},{id:'agente',n:'Agente Sobrevivente',c:55},{id:'rabo',n:'Rabo Baixo',c:40},{id:'chiquinha',n:'Rosa Maria-Chiquinha',c:40},{id:'pratabag',n:'Prata Bagunçada',c:40},{id:'laranja',n:'Laranja Degradê',c:40},{id:'azulsweep',n:'Azul Franja Lateral',c:40},{id:'rosachanel',n:'Rosa Chanel',c:40},{id:'presilhas',n:'Morena Presilhas',c:40},{id:'roxasweep',n:'Roxa Franja Lateral',c:40},{id:'athena',n:'Athena',c:0,g:1}];
 // Perfis dos personagens (todos usam o modelo 3D humanA, estilo anime da Pastel)
 // of: 'c' = roupa da Pastel · 'd' = vestido · 'm' = uniforme (camisa, colete, calça)
 const DA={sk:'f0c9a2',ey:'3a7bd5',hr:['2a1a14'],bt:'222228',top:'ffffff',jk:'888888',sh:'333a44',pk:'888888',so:'ffffff',sp:'16161c',ac:'ffffff',dr:'ffffff',es:'ffffff',style:'short',of:'m'};
 const CH={
-agente:{male:1,sk:'efc9a8',ey:'6a8aa6',hr:['4e3822','6a4e30','8a6a44'],style:'leon',crop:1,of:'m',top:'141418',sh:'141418',sl:'141418',pn:1,bt:'1a1a1e',gl:'1a1a1e',belt:'1a1a1e',beltw:'2a2a30',harn:'6a4428',brace:'1a1a1e',gun:1,tall:1.02},
+agente:{male:1,sk:'efc9a8',ey:'6a8aa6',hr:['4e3822','6a4e30','8a6a44'],style:'leon',crop:1,of:'m',top:'141418',sh:'141418',sl:'141418',pn:1,bt:'1a1a1e',gl:'1a1a1e',belt:'1a1a1e',beltw:'2a2a30',harn:'6a4428',brace:'1a1a1e',gun:1,tall:1.02,nosw:1},
+rabo:{hs:.01,sk:'f0cdb2',ey:'8a9a50',hr:['2a1a2a','3a2838','4a3848'],style:'lowtail',crop:1,of:'c',top:'f4f1ea',sh:'2a2a30',bt:'15151a',so:'f0cdb2',sp:'f0cdb2',gl:'f0cdb2',collar:'15151a'},
+chiquinha:{hs:.01,sk:'f6d6c8',ey:'2a7af0',hr:['f59ac8','f7aed4','fbc8e2'],style:'hightwin',crop:1,ac:'e0284a',of:'c',top:'1f2a5a',jk:'1f2a5a',sh:'1f2a5a',pk:'1f2a5a',bt:'1f2a5a',so:'f6d6c8',sp:'f6d6c8',gl:'f6d6c8'},
+pratabag:{hs:.01,sk:'f6dcd0',ey:'3a8af0',hr:['c4c8d2','dfe2e8','f4f6fa'],style:'wolf',crop:1,of:'c',top:'1a1a20',sh:'1a1a20',bt:'1a1a20',so:'f6dcd0',sp:'f6dcd0',gl:'f6dcd0'},
+laranja:{hs:.8,sk:'f6dcc8',ey:'e8b030',hr:['ff8a1a','ff9d2e','ffd54a'],style:'curtain',crop:1,of:'c',top:'fbf6ec',sh:'fbf6ec',bt:'fbf6ec',so:'f6dcc8',sp:'f6dcc8',gl:'f6dcc8',collar:'fbf6ec'},
+azulsweep:{hs:.01,sk:'f6d6c8',ey:'3a4ae0',hr:['1c3a8a','24489e','3a62c0'],style:'sweepR',crop:1,of:'c',top:'f6f6fa',sh:'33384f',bt:'f6f6fa',so:'f6d6c8',sp:'f6d6c8',gl:'f6d6c8'},
+rosachanel:{hs:.01,sk:'f6d6c8',ey:'2a4ad8',hr:['f08a9a','f4a0ae','f8b8c2'],style:'bobs',crop:1,clip:'d0202a',of:'c',top:'f6f6fa',sh:'3a3a50',bt:'f6f6fa',so:'f6d6c8',sp:'f6d6c8',gl:'f6d6c8'},
+presilhas:{hs:.01,sk:'f6dcc8',ey:'6a66b8',hr:['2a2a34','3a3a46','4a4a58'],style:'hime',crop:1,clip:'f8b4d0',of:'c',top:'f6f6fa',sh:'2a2a3a',bt:'f6f6fa',so:'f6dcc8',sp:'f6dcc8',gl:'f6dcc8'},
+roxasweep:{hs:.01,sk:'f6dcd0',ey:'d89a2a',hr:['5a2a9a','7a3ac0','9a5ae0'],style:'sweepL',crop:1,of:'d',dr:'2a1a3a',so:'f6dcd0',sp:'f6dcd0',bt:'2a1a3a',gl:'f6dcd0',collar:'f6f0e8',hem:'8a2a4a'},
 bobverde:{sk:'f2d6c8',ey:'7a5a3a',hr:['c8b890','d6c8a2','e4d8b8'],style:'short',of:'c',top:'f0e8d0',jk:'2a4a30',sh:'1f3a26',pk:'2a4a30',bt:'f0e8d0',so:'f0e8d0',sp:'1f3a26',gl:'2a4a30'},
-gravata:{sk:'f1d3bd',ey:'2a1a12',hr:['1c1410','2a1e18','3a2a22'],style:'wavy',of:'m',top:'f6f6f8',sh:'17171c',sl:'f6f6f8',bt:'17171c',gl:'f1d3bd',shirt:'f6f6f8',tie:'1c1c22',belt:'17171c',beltw:'c0c0c8'},
-atleta:{sk:'f6dcd0',ey:'b07a4a',hr:['c9a878','d8bc92','e8d0aa'],style:'wavy',of:'c',top:'f4f1e8',jk:'2f6a3a',sh:'24502c',pk:'2f6a3a',bt:'f4f1e8',so:'f4f1e8',sp:'24502c',gl:'2f6a3a'},
+gravata:{sk:'f1d3bd',ey:'2a1a12',hr:['1c1410','2a1e18','3a2a22'],style:'wolf',crop:1,of:'m',top:'f6f6f8',sh:'17171c',sl:'f6f6f8',bt:'17171c',gl:'f1d3bd',shirt:'f6f6f8',tie:'1c1c22',belt:'17171c',beltw:'c0c0c8'},
+atleta:{sk:'f6dcd0',ey:'b07a4a',hr:['c9a878','d8bc92','e8d0aa'],style:'lowtail',crop:1,of:'c',top:'f4f1e8',jk:'2f6a3a',sh:'24502c',pk:'2f6a3a',bt:'f4f1e8',so:'f4f1e8',sp:'24502c',gl:'2f6a3a'},
 dama:{sk:'f0dcd6',ey:'8a8a94',hr:['0c0c10','15151a','1c1c22'],style:'short',of:'d',dr:'15151a',so:'0c0c10',sp:'0c0c10',bt:'15151a',gl:'15151a',hat:'leque',collar:'15151a',hem:'3a3a44',frill:1},
 oni:{sk:'f2dcd2',ey:'7a9ab0',hr:['0a0a0e','14141a','1c1c24'],style:'long',of:'d',dr:'17141a',so:'0c0c10',sp:'0c0c10',bt:'17141a',gl:'17141a',hat:'oni',collar:'c8281e',hem:'c8281e'},
 ronin:{male:1,sk:'e2b894',ey:'2a1a12',hr:['15100e','1e1814','2a2220'],style:'pony',of:'m',top:'2a2f3a',sh:'1c1f28',pn:1,sl:'2a2f3a',bt:'15100e',gl:'e2b894',belt:'8a1c1c',beltw:'8a1c1c',stache:1,hat:'bandana',hc:'8a1c1c'},
@@ -276,18 +284,18 @@ samuraioni:{male:1,sk:'e8c8a8',ey:'3a1a1a',hr:['0e0a0a','1a1212','241818'],style
 pistoleiro:{male:1,sk:'c9936c',ey:'3a2616',hr:['3a2410','4a3018'],style:'short',of:'m',top:'e8dcc0',sh:'5a3a22',pn:1,sl:'e8dcc0',bt:'2a1a10',gl:'c9936c',hat:'cowboy',hc:'6a4420',hb:'a02020',stache:1,shirt:'e8dcc0'},
 fmaid:{sk:'fbe3d6',ey:'8a5af0',hr:['d9c4ff','efe3ff','ffffff'],style:'long',of:'d',dr:'2a1a40',so:'1a1a22',sp:'1a1a22',bt:'f4f4f8',gl:'2a1a40',hat:'catears',hc:'2a1a40',hb:'d9c4ff',bow:'d9c4ff',apron:'f4eeff',abtn:'d9b44a',slw:'f4eeff',btie:'d9c4ff',collar:'ffffff',hem:'d9c4ff',frill:1},
 fidol:{sk:'fbe3d6',ey:'3ad0ff',hr:['ff8ad0','8ae0ff','ffffff'],style:'twin',of:'d',dr:'ffd1f0',so:'ffffff',sp:'8ae0ff',bt:'ffffff',gl:'ffd1f0',hat:'phones',hc:'ff6ad8',bow:'8ae0ff',hem:'8ae0ff',collar:'ffffff',frill:1,ac:'8ae0ff'},
-fsailor:{sk:'fbe3d6',ey:'2a6ad0',hr:['2a2a3a','3a3a5a'],style:'pony',of:'m',top:'ffffff',vs:'1b2f6b',sh:'ffffff',sto:'1b2f6b',skirt:'1b2f6b',bt:'1a1a22',gl:'ffffff',sl:'ffffff',bow:'d8202a',ac:'d8202a'},
-fgoth:{sk:'f6e8e8',ey:'ff3a5a',hr:['f4f4f8','cfcfe0','ffffff'],style:'long',of:'d',dr:'14141c',so:'0e0e14',sp:'ff3a7a',bt:'0e0e14',gl:'14141c',hat:'tiara',hc:'14141c',hb:'ff3a7a',collar:'ff3a7a',hem:'ff3a7a',frill:1,sash:'ff3a7a',sashg:'d9c18a',mouth:'6a1a2a'},
-fneko:{sk:'fbe3d6',ey:'ffb02a',hr:['fff0f6','ffd1e6'],style:'short',of:'d',dr:'ffb7d5',so:'ffffff',sp:'ffb7d5',bt:'ffffff',gl:'ffb7d5',hat:'catears',hc:'fff0f6',hb:'ff8ac0',bow:'ff5fa8',collar:'ff5fa8',hem:'ffffff',frill:1,tail:'fff0f6'},
+fsailor:{sk:'fbe3d6',ey:'2a6ad0',hr:['2a2a3a','3a3a5a'],style:'sweepL',crop:1,of:'m',top:'ffffff',vs:'1b2f6b',sh:'ffffff',sto:'1b2f6b',skirt:'1b2f6b',bt:'1a1a22',gl:'ffffff',sl:'ffffff',bow:'d8202a',ac:'d8202a'},
+fgoth:{sk:'f6e8e8',ey:'ff3a5a',hr:['f4f4f8','cfcfe0','ffffff'],style:'sweepR',crop:1,of:'d',dr:'14141c',so:'0e0e14',sp:'ff3a7a',bt:'0e0e14',gl:'14141c',hat:'tiara',hc:'14141c',hb:'ff3a7a',collar:'ff3a7a',hem:'ff3a7a',frill:1,sash:'ff3a7a',sashg:'d9c18a',mouth:'6a1a2a'},
+fneko:{sk:'fbe3d6',ey:'ffb02a',hr:['fff0f6','ffd1e6'],style:'bobs',crop:1,of:'d',dr:'ffb7d5',so:'ffffff',sp:'ffb7d5',bt:'ffffff',gl:'ffb7d5',hat:'catears',hc:'fff0f6',hb:'ff8ac0',bow:'ff5fa8',collar:'ff5fa8',hem:'ffffff',frill:1,tail:'fff0f6'},
 fsakura:{sk:'fbe3d6',ey:'d0508a',hr:['ffc0d8','ffd9e8','ffffff'],style:'puff',of:'d',dr:'ffc0d8',so:'e83a7a',sp:'e83a7a',bt:'ffffff',gl:'ffc0d8',hat:'flower',hc:'ffffff',hb:'e83a7a',sash:'e83a7a',sashg:'ffd37a',hem:'ffffff',collar:'ffffff'},
 fprince:{sk:'fbe3d6',ey:'5aa0ff',hr:['ffe9a8','ffd36a','fff4d0'],style:'long',of:'m',top:'ffffff',vs:'ff8ac0',sh:'ffffff',sto:'ff8ac0',skirt:'ff8ac0',bt:'ffffff',gl:'ffffff',sl:'ffffff',hat:'crown',hc:'ffd23f',cape:'ff8ac0',pauld:'ffd23f',gtr:'ffd23f',ac:'ffd23f',bow:'ffd23f'},
-fangel:{sk:'fbe3d6',ey:'7ad0ff',hr:['fff6d0','ffffff'],style:'wavy',of:'d',dr:'ffffff',so:'fff6d0',sp:'fff6d0',bt:'ffffff',gl:'ffffff',hat:'halo',hc:'ffd23f',wing:'ffffff',collar:'ffd23f',hem:'ffd23f',frill:1},
+fangel:{sk:'fbe3d6',ey:'7ad0ff',hr:['fff6d0','ffffff'],style:'curtain',crop:1,of:'d',dr:'ffffff',so:'fff6d0',sp:'fff6d0',bt:'ffffff',gl:'ffffff',hat:'halo',hc:'ffd23f',wing:'ffffff',collar:'ffd23f',hem:'ffd23f',frill:1},
 mbappe:{male:1,sk:'8a5a3c',ey:'2a1a10',hr:['15110f'],style:'short',of:'m',top:'1b2f6b',sh:'f4f4f6',sl:'1b2f6b',bt:'1a1a1e',gl:'8a5a3c',jnum:'10',jstar:0,crop:1,bname:'MBAPPÉ',bnum:'10'},
 paqueta:{male:1,sk:'d2a07a',ey:'2a1a10',hr:['2a1a14'],style:'short',of:'m',top:'cf1f2e',sh:'f4f4f6',sl:'1a1a1e',bt:'1a1a1e',gl:'d2a07a',beard:1,stache:1,bands:[[2/9,3/9],[4/9,5/9],[6/9,7/9]],bandc:'1a1a1e',bname:'PAQUETÁ',bnum:'20',hs:.25,fl:.6},
-pastel:{sk:'f6d6c6',ey:'46b0c8',hr:['a9c9e6','e3b8e8','f2a6d0'],gl:'7a4fb8',bt:'e86aa8',top:'ffffff',jk:'f26aa6',sh:'2f5fa8',pk:'f07ab4',style:'long',of:'c'},
+pastel:{sk:'f6d6c6',ey:'46b0c8',hr:['a9c9e6','e3b8e8','f2a6d0'],gl:'7a4fb8',bt:'e86aa8',top:'ffffff',jk:'f26aa6',sh:'2f5fa8',pk:'f07ab4',style:'bun',crop:1,of:'c'},
 prata:{sk:'fbe0d4',ey:'6ab6e8',hr:['e9eef7','cdd7ea','ffffff'],gl:'16161c',bt:'6b4a3c',dr:'f4f6fa',so:'2cc7e8',sp:'16161c',ac:'7ef2d0',style:'pony',of:'d'},
 clown:{male:1,sk:'fff3ea',ey:'2a9d3a',hr:['d0202a'],style:'puff',of:'m',top:'23a8f2',vs:'ffd23f',sh:'ffd23f',pn:1,bt:'d0202a',gl:'ffffff',hat:'tophat',hc:'d0202a',hb:'ffd23f',nose:'d0202a',mouth:'d0202a'},
-menina:{sk:'f0c9a2',ey:'9a6af0',hr:['15151c','2a2a3a','4a4a6a'],style:'long',of:'d',dr:'ff8fc4',so:'ffffff',sp:'ff8fc4',bt:'ffffff',gl:'ff8fc4'},
+menina:{sk:'f0c9a2',ey:'9a6af0',hr:['15151c','2a2a3a','4a4a6a'],style:'hime',crop:1,of:'d',dr:'ff8fc4',so:'ffffff',sp:'ff8fc4',bt:'ffffff',gl:'ff8fc4'},
 bigode:{male:1,sk:'e9b68f',ey:'6a4a2a',hr:['2a1a14'],style:'short',of:'m',top:'a23fd1',sh:'4a1a9a',pn:1,bt:'111118',hat:'bowler',hc:'0e0e10',stache:1,logo:1},
 soldado:{sk:'f3d9cb',ey:'3a8a5a',hr:['0a0a0c','0a0a0c'],style:'pony',ac:'6ad6ff',of:'m',top:'55584a',vs:'4b4d42',sh:'3a3f33',pn:1,sl:'55584a',bt:'1b1d20',gl:'1b1d20',hat:'helmet',hc:'2f3329',bp:'55584a'},
 tapa:{male:1,sk:'e3b48d',ey:'2a6ad0',hr:['4a2c1a'],style:'short',of:'m',top:'d9d23a',vs:'7a2a1a',sh:'1f3a7a',pn:1,bt:'3a2a1a',gl:'3a2a1a',hat:'pirate',hc:'111114',patch:1,beard:1},
@@ -308,10 +316,10 @@ astolfoc:{sk:'fbe3d6',ey:'c0509a',hr:['f4a6c0','f9c4d6','ffe3ec'],style:'braid',
 cleiton:{male:1,sk:'f1cfa6',ey:'2a2a2e',hr:['4a3320'],style:'bald',of:'m',top:'1d5a32',sh:'202024',pn:1,sl:'1d5a32',bt:'15151a',gl:'f1cfa6',hat:'fedora',hc:'1f7a3a',hb:'f0c020',flag:1,jnum:'8'},
 indilili:{male:1,sk:'f1cfa6',ey:'2a2a2e',hr:['5a3a22'],style:'bald',of:'m',top:'1d5a32',sh:'202024',pn:1,sl:'1d5a32',bt:'15151a',gl:'f1cfa6',hat:'fedora',hc:'c4232b',hb:'f0b323',feather:'c4232b',gls:'6b3f1d',jnum:'8'},
 yumi:{sk:'f8dccf',ey:'b8648a',hr:['f08aa8','f4a6c0','f8c0d2'],style:'twin',of:'d',dr:'1c1c24',so:'16161c',sp:'f06aa0',bt:'16161c',gl:'1c1c24',hat:'catears',hc:'1c1c24',hb:'f06aa0',bow:'f06aa0',apron:'f4a6c4',abtn:'ffffff',slw:'f08ab0',btie:'f06aa0',collar:'f4a6c4',hem:'f06aa0',frill:1,bear:'f1e3c8'},
-ele:{male:1,sk:'e8b98f',ey:'18a8a0',hr:['c9d3e6','dfe6f2','ffffff'],style:'short',of:'m',top:'e8772e',sh:'1c2a4a',pn:1,sl:'e8772e',bt:'f4f4f6',gl:'e8772e',jnum:'L',jstar:0},
+ele:{male:1,sk:'e8b98f',ey:'18a8a0',hr:['c9d3e6','dfe6f2','ffffff'],style:'slick',crop:1,of:'m',top:'e8772e',sh:'1c2a4a',pn:1,sl:'e8772e',bt:'f4f4f6',gl:'e8772e',jnum:'L',jstar:0},
 algail:{sk:'f8e0c6',ey:'7a4a2e',hr:['f3c64d','e6b53a','fbdb82'],style:'algail',of:'d',dr:'f6f0f2',so:'ece2e8',sp:'c9a8bc',ac:'c9a8bc',bt:'f8e0c6',gl:'f8e0c6',elf:1,bare:1,brace:'a98a3c',gem:'1fa07c',cape:'efe4ec',sash:'c9a8bc',sashg:'a98a3c',hem:'c9a8bc'},
 lostbro:{male:1,sk:'1a1620',ey:'ff2a2a',hr:['0b0b10','15151c','0b0b10'],style:'short',of:'m',top:'e6c7a0',sl:'e6c7a0',sh:'2a2218',pn:1,bt:'1a1418',gl:'1a1620',hat:'crown',hc:'f2c230',abs:1,fist:'3fc4ff',goblet:1,aura:'ff1a2a',noeye:1,grin:1},
-azarel:{male:1,sk:'b9b1c6',ey:'ff3030',hr:['16101a','241a2e','3a2a48'],style:'short',of:'m',top:'b9b1c6',sh:'2a1a30',pn:1,sl:'b9b1c6',bt:'1a1220',gl:'b9b1c6',mouth:'3a1a2a',hrn:1,bw:'2a1a3a',tail:'2a1a3a',beard:0},
+azarel:{male:1,sk:'b9b1c6',ey:'ff3030',hr:['16101a','241a2e','3a2a48'],style:'manbun',crop:1,of:'m',top:'b9b1c6',sh:'2a1a30',pn:1,sl:'b9b1c6',bt:'1a1220',gl:'b9b1c6',mouth:'3a1a2a',hrn:1,bw:'2a1a3a',tail:'2a1a3a',beard:0},
 tungd:{male:1,sk:'b8221f',ey:'ffe14a',hr:['5a0a0a'],style:'bald',of:'m',top:'b8221f',sh:'b8221f',pn:1,sl:'b8221f',bt:'8a1a18',gl:'b8221f',mouth:'2a0505',bhead:1,bhc:'c9302a',horns:1,wing:'6a0a10',tail:'b8221f'},
 tungs:{male:1,sk:'f4f4f8',ey:'3a6ad0',hr:['f4f4f8'],style:'bald',of:'m',top:'f4f4f8',sh:'f4f4f8',pn:1,sl:'f4f4f8',bt:'e6e6ee',gl:'f4f4f8',mouth:'8a5a5a',bhead:1,bhc:'fafafc',halo:1,wing:'ffffff'},
 viking:{male:1,sk:'e3b48d',ey:'3a7bd5',hr:['c26a2a','b05a20','8a4418'],style:'long',of:'m',top:'8a5a3a',vs:'5a3a1a',sh:'4a3a2a',pn:1,sl:'8a5a3a',bt:'3a2a1a',gl:'5a3a1a',hat:'viking',hc:'7a7a82',beard:1},
@@ -323,8 +331,8 @@ bdemo:{male:1,sk:'b8221f',ey:'ffe14a',hr:['2a0505'],style:'spiky',of:'m',top:'5a
 bpal:{male:1,sk:'fff3ea',ey:'ff2030',hr:['a020d0'],style:'puff',of:'m',top:'ff2a6a',vs:'ffd23f',sh:'23a8f2',pn:1,bt:'d0202a',gl:'ffffff',hat:'tophat',hc:'a020d0',hb:'ffd23f',nose:'d0202a',mouth:'d0202a',cape:'a020d0',logo:1},
 benal1:{male:1,sk:'e8b896',ey:'2a1a10',hr:['15100f'],style:'spiky',of:'m',top:'d8202a',sh:'15151a',pn:1,bt:'f4f4f4',gl:'e8b896',hat:'bandana',hc:'d8202a',elogo:1},
 benal2:{male:1,sk:'9aa4b0',ey:'ffffff',hr:['0e0e12'],style:'bald',of:'d',dr:'0e0e12',so:'0e0e12',sp:'0e0e12',bt:'0e0e12',gl:'0e0e12',slw:'0e0e12',pon:'0e0e12',hat:'hood'},
-bshark:{male:1,sk:'f6cba8',ey:'1a1a22',hr:['3c6db0'],style:'short',of:'m',top:'4a7fc4',sh:'3c6db0',pn:1,sl:'4a7fc4',bt:'9cc0f0',gl:'f6cba8',mouth:'7a2a2a',tail:'3c6db0',fin:'3c6db0'},
-bcomedor:{male:1,sk:'ece8f0',ey:'1a0e08',hr:['3a2218'],style:'long',of:'m',top:'16161c',sh:'16161c',pn:1,bt:'111116',gl:'ece8f0',beard:1,sock:1},
+bshark:{male:1,sk:'f6cba8',ey:'1a1a22',hr:['3c6db0'],style:'afro',crop:1,of:'m',top:'4a7fc4',sh:'3c6db0',pn:1,sl:'4a7fc4',bt:'9cc0f0',gl:'f6cba8',mouth:'7a2a2a',tail:'3c6db0',fin:'3c6db0'},
+bcomedor:{male:1,sk:'ece8f0',ey:'1a0e08',hr:['3a2218'],style:'messy',crop:1,of:'m',top:'16161c',sh:'16161c',pn:1,bt:'111116',gl:'ece8f0',beard:1,sock:1},
 deusap:{sk:'f3cf3c',ey:'3a2410',hr:['ffe21a','ffd400','fff27a'],style:'long',of:'d',dr:'f8f4ec',so:'ffffff',sp:'f8f4ec',bt:'e7d3a0',gl:'dcb862',hat:'tiara',hc:'262c4a',mouth:'8a2a2a',sash:'b4161f',sashg:'e8bb4a',dgb:'d9c18a',hem:'e8bb4a',collar:'e8bb4a'},
 osvaldo:{male:1,sk:'e8dcec',ey:'1a1420',hr:['1c130e','2a1d15','3a2a1f'],style:'wavy',of:'m',top:'f4f1f7',sh:'f4f1f7',pn:1,sl:'f4f1f7',bt:'17121e',gl:'e8dcec',beard:1,stache:1,ab:'17121e',belt:'17121e',beltw:'f4f1f7',lace:'17121e'},
 pablo:{male:1,sk:'f3d4b8',ey:'3a2616',hr:['e8741c','c85a12','f59a40'],style:'pab',of:'m',top:'17171c',sh:'17171c',pn:1,sl:'17171c',bt:'0c0c10',gl:'f3d4b8',shirt:'f6f6f8',tie:'0d0d12',mug:1,psq:'f6f6f8'},
@@ -543,12 +551,45 @@ function humanA(id,cu){
     for(let j=0;j<8;j++){const z=1.42-j*.085,k=1-j*.04;st([[.13,.06,z+.05],[.17+(j%2?.018:-.018),.06,z],[.13,.06,z-.05]],.045*k,.04*k,[1,1.15,1],'ffffff',hp,gr(.5),10);}
     [1,-1].forEach(s=>st([[s*.1,-.07,1.5],[s*.115,-.06,1.4],[s*.12,-.03,1.28]],.02,.012,[1,1.05,.4],'ffffff',hp,gr(.5),10));
   }else if(S=='bob'){
-    for(let i=0;i<26;i++){const x=-.1+i*.0078;st([[x,.075,1.52],[x*1.1,.105,1.4],[x*1.18,.11,1.3],[x*1.05,.095,1.26]],.036,.017,[1,1.1,1.1,.3],'ffffff',hp,gr(.45),14);}
+    for(let i=0;i<26;i++){const x=-.1+i*.0078;st([[x,.075,1.52],[x*1.1,.105,1.4-(1.28-(C.bl||1.28))*.4],[x*1.18,.11,(C.bl||1.28)+.02],[x*1.05,.095,C.bl||1.28]],.036,.017,[1,1.1,1.1,.3],'ffffff',hp,gr(.45),14);}
     [1,-1].forEach(sg=>{for(let j=0;j<7;j++){const x=sg*(.115+.0065*j);st([[x,.02,1.5],[x*1.05,-.01,1.38],[x*1.02,-.015,1.3],[x*.9,-.01,1.26]],.02,.012,[1,1.1,1,.3],'ffffff',hp,gr(.4),12);}});
   }else if(S=='leon'){
     for(let k=0;k<11;k++){const t=(k-5)/5,x=t*.095-.012*(1-Math.abs(t));st([[t*.04,.0,1.585],[x*.8,-.08,1.565],[x*1.02+t*.012,-.102,1.535],[x*1.1+t*.03,-.098,1.51-Math.abs(t)*.045+(k%3)*.012]],.02,.007,[1,1.05,.9,.25],'ffffff',hp,gr(.4),10);}
     [1,-1].forEach(sg=>{for(let k=0;k<3;k++)st([[sg*(.098+k*.006),-.03,1.55],[sg*(.112+k*.004),-.035,1.47],[sg*(.112+k*.004),-.025,1.41]],.016,.008,[1,1,.3],'ffffff',hp,gr(.5),9);});
     for(let i=0;i<10;i++){const x=-.085+i*.019;st([[x,.075,1.53],[x*1.1,.104,1.46],[x*1.1,.1,1.42]],.03,.012,[1,1,.3],'ffffff',hp,gr(.5),10);}
+  }else if(['lowtail','hightwin','wolf','curtain','sweepR','sweepL','bobs','hime','bun','slick','sidepart','mullet','buzz','afro','manbun','messy','emo'].includes(S)){
+    const bg=(n,ez,sw,skip)=>{for(let k=0;k<n;k++){const t=k/(n-1)*2-1;if(skip&&Math.abs(t)<skip)continue;const x=t*.1,e=ez(t),w=sw(t),yy=e<1.45?-.112:-.099;st([[x*.55,-.005,1.606],[x*.92,-.07,1.585],[x*1.02+w*.5,yy+.002,(1.54+e)/2+.02],[x*1.05+w,yy,e]],.018,.006,[.8,1,1,.35],H0,hg,0,9);}};
+    const bk=(n,zm,ze,fl,j)=>{for(let i=0;i<n;i++){const x=-.1+i*.2/(n-1),z=ze-(j?(i%3)*j:0);st([[x,.075,1.52],[x*1.1,.105,Math.max(zm,1.4)],[x*(1.15+fl),.112,(zm+z)/2],[x*(1.2+fl*2),.108,z]],.036,.017,[1,1.1,1.1,.25],'ffffff',hp,gr(.45),12);}};
+    const sd=(sg,n,ez,y)=>{for(let j=0;j<n;j++){const x=sg*(.115+.006*j);st([[x,.02,1.5],[x*1.04,y||-.03,(1.5+ez)/2],[x*1.05,(y||-.03)+.005,ez]],.02,.011,[1,1.1,.3],'ffffff',hp,gr(.4),10);}};
+    const lk=(pts,w)=>st(pts,w,w*.4,pts.map((q,i)=>i<pts.length-1?1:.2),'ffffff',hp,gr(.5),12);
+    if(S=='lowtail'){bk(24,1.4,1.36,0);bg(11,t=>t<0?1.5:1.5-.05*t,t=>t*.02);sd(-1,3,1.36);sd(1,2,1.4);
+      for(let k=0;k<3;k++)lk([[.088+k*.006,-.04,1.56],[.108+k*.004,-.07,1.46],[.106,-.065,1.36],[.1,-.05,1.27]],.022);
+      for(let k=0;k<5;k++){const o=k*.012;st([[-.03+o,.1,1.42],[-.08+o,.07,1.32],[-.13+o*.6,-.02,1.16],[-.13+o*.6,-.07,.96]],.034,.012,[1,1.1,.9,.2],'ffffff',hp,gr(.5),12);}
+      el([-.03,.105,1.41],.024,.024,.024,'15151a',hp,6,9);}
+    else if(S=='hightwin'){bk(20,1.3,1.2,0);bg(11,t=>1.49-.04*Math.max(0,t),t=>t*.03);
+      [1,-1].forEach(sg=>{for(let k=0;k<5;k++){const o=k*.008;st([[sg*(.09+o*.3),.0,1.58],[sg*(.17+o),.0,1.63],[sg*(.25+o),.02,1.5],[sg*(.28+o),.04,1.22],[sg*(.27+o),.05,.95]],.034,.014,[1,1.1,1.1,.9,.2],'ffffff',hp,gr(.5),14);}
+        el([sg*.1,.0,1.585],.03,.03,.03,C.ac||'e0284a',hp,6,9);lk([[sg*.115,-.04,1.5],[sg*.125,-.06,1.3],[sg*.12,-.075,1.05]],.026);});}
+    else if(S=='wolf'){bk(26,1.2,1.2,0,.07);bg(11,t=>t<0?1.4:1.5-.02*t,t=>t*.035);sd(1,4,1.2);sd(-1,3,1.3);
+      lk([[-.02,-.01,1.6],[-.05,-.085,1.57],[-.07,-.108,1.48],[-.085,-.112,1.38],[-.09,-.1,1.3]],.04);}
+    else if(S=='curtain'){bk(28,1.0,.72,0,.03);bg(12,t=>1.54-.15*Math.abs(t)*Math.abs(t)*(1.2),t=>Math.sign(t)*.04*Math.abs(t),.13);sd(1,6,.82);sd(-1,6,.82);}
+    else if(S=='sweepR'){bk(22,1.36,1.34,0);bg(12,t=>t>-.2?1.5-.12*(t+.2)/1.2:1.5,t=>.02+t*.03);sd(1,2,1.4);
+      lk([[-.0,-.01,1.6],[.03,-.085,1.57],[.062,-.108,1.47],[.085,-.113,1.38],[.095,-.1,1.28]],.05);lk([[.02,-.01,1.6],[.055,-.085,1.57],[.08,-.108,1.47],[.098,-.113,1.4]],.04);}
+    else if(S=='sweepL'){bk(22,1.38,1.4,.08);bg(12,t=>t<.2?1.5-.12*(.2-t)/1.2:1.5,t=>-.02+t*.03);sd(-1,2,1.42);
+      lk([[.0,-.01,1.6],[-.03,-.085,1.57],[-.062,-.108,1.47],[-.085,-.113,1.38],[-.098,-.1,1.28]],.05);lk([[-.02,-.01,1.6],[-.055,-.085,1.57],[-.08,-.108,1.47],[-.098,-.113,1.4]],.04);
+      lk([[.095,-.03,1.52],[.11,-.05,1.45],[.108,-.04,1.4]],.022);}
+    else if(S=='bobs'){bk(22,1.34,1.32,-.05);bg(13,t=>1.5+((Math.round(t*6)%2)?-.015:0),t=>t*.01);
+      [1,-1].forEach(sg=>lk([[sg*.06,-.03,1.57],[sg*.075,-.085,1.5],[sg*.085,-.11,1.42],[sg*.088,-.108,1.35]],.018));sd(1,4,1.33);sd(-1,4,1.33);}
+    else if(S=='hime'){bk(26,.95,.78,0);bg(13,t=>1.5,t=>t*.012);sd(1,3,1.05,-.04);sd(-1,3,1.05,-.04);
+      [1,-1].forEach(sg=>{lk([[sg*.108,-.045,1.5],[sg*.118,-.065,1.3],[sg*.115,-.07,1.0]],.03);});}
+    else if(S=='slick'||S=='manbun'){for(let i=0;i<13;i++){const x=-.1+i*.0167;st([[x*.8,-.085,1.575],[x*.9,-.03,1.62],[x,.05,1.585],[x*1.08,.105,1.5],[x*1.1,.11,1.42]],.02,.01,[.9,1,1,1,.3],H0,hg,0,9);}
+      bk(12,1.4,1.4,0);if(S=='manbun')el([0,.075,1.66],.055,.055,.055,H0,hg,8,12);}
+    else if(S=='sidepart'){bg(12,t=>1.54-.012*(t>.3?1:0),t=>.03+t*.02);lk([[-.05,-.02,1.605],[0,-.085,1.6],[.06,-.1,1.55],[.09,-.1,1.5]],.04);bk(14,1.44,1.42,0);sd(1,1,1.46);sd(-1,1,1.46);}
+    else if(S=='mullet'){bg(11,t=>1.52,t=>t*.01);bk(26,1.15,1.1,0,.05);}
+    else if(S=='buzz'){bg(9,t=>1.548,t=>0);}
+    else if(S=='afro'){el([0,.02,1.56],.15,.14,.115,H0,hg,10,14);bg(7,t=>1.53,t=>t*.01);}
+    else if(S=='messy'){bk(26,1.25,1.15,.03,.08);bg(12,t=>1.46+Math.sin(t*5)*.03,t=>t*.04);sd(1,4,1.3);sd(-1,4,1.3);}
+    else if(S=='emo'){bg(13,t=>1.44-.02*Math.abs(t),t=>t*.03);bk(20,1.34,1.3,0);sd(1,3,1.36);sd(-1,3,1.36);}
+    else if(S=='bun'){bg(12,t=>1.52,t=>t*.015);bk(16,1.4,1.4,0);sd(1,2,1.44);sd(-1,2,1.44);el([0,.03,1.685],.065,.065,.06,H0,hg,8,12);}
   }else if(S=='puff'){
     [1,-1].forEach(s=>el([s*.115,.005,1.61],.058,.058,.058,H0,hg,8,12));
   }else if(S=='spiky'){
@@ -569,6 +610,7 @@ function humanA(id,cu){
     for(let i=0;i<7;i++){const x=-.07+i*.0233;cu(x,.08,1.29+(i%2)*.02,.035);}
     for(let i=0;i<6;i++){const x=-.075+i*.03;cu(x,-.095,1.585-(i%2)*.012,.026);}
   }
+  if(C.clip)[[.06,1.545],[.088,1.515]].forEach(q=>el([q[0],-.103,q[1]],.026,.008,.007,C.clip,hg,6,8));
   if(S=='short'&&!C.crop)for(let i=0;i<5;i++){const x=-.07+i*.035;cp([x,0,1.585],[x*1.15,-.04,1.585+(C.hs||1)*(.07+(i%2)*.025)],.03,.004,H0,hg);}
   HAIR=0;HW=0;hmul=HS;
   // ---- chapéus e acessórios ----
@@ -729,7 +771,7 @@ function humanA(id,cu){
   B(bal,0.012,1.1,0.012,WHT,0,0.55,0);
   const bl=new THREE.Mesh(new THREE.SphereGeometry(0.26,16,12),L(0xe8212b));bl.scale.y=1.25;bl.position.y=1.3;bal.add(bl);
   const sh=new THREE.Mesh(new THREE.CircleGeometry(0.3,18),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.25,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=0.02;r.add(sh);
-  r.userData={bgS:BGS,bgP:BGP,quad:id==='bcomedor',bust:bu,b,legL:lg[1],legR:lg[0],armR:aS[0],armL:aS[1],bal,hair:hg,hp,sh,cp:CPV,blk:BLK,by:BY,eye:1.5*(1+.1*MK)*(BY+.845+.121*HS-.5+.0)};const ms=[];r.traverse(m=>{if(m.isMesh){m.castShadow=!m.userData.fx;ms.push(m);}});
+  r.userData={bgS:BGS,bgP:BGP,quad:id==='bcomedor',bust:bu,b,legL:lg[1],legR:lg[0],armR:aS[0],armL:aS[1],bal,hair:C.nosw?null:hg,hp:C.nosw?null:hp,sh,cp:CPV,blk:BLK,by:BY,eye:1.5*(1+.1*MK)*(BY+.845+.121*HS-.5+.0)};const ms=[];r.traverse(m=>{if(m.isMesh){m.castShadow=!m.userData.fx;ms.push(m);}});
   ms.forEach(m=>{if(m.parent===hg||m.parent===hp||m.material.isMeshBasicMaterial)return;m.geometry.computeBoundingSphere();if(m.geometry.boundingSphere.radius>.05)m.add(new THREE.Mesh(m.geometry,OUT));});{const q=1.5*(1+.1*MK),w=C.thin||1;r.scale.set(q*w,q*(C.tall||1),q*w);}return r;
 }
 function human(id,cu){return humanA(id,cu);}
@@ -4654,7 +4696,7 @@ function menuTab(t){
 // ===== PATCH NOTES =====
 // Para cada versão nova: adicione um objeto NO TOPO da lista (v = número, t = título, i = itens).
 const PATCHES=[
-  {v:'v36',t:'Athena e Agente fiéis',i:['🔱 Athena redesenhada: cabelo azul curto (chanel), capacete dourado com crista rosa, asas douradas, escudo redondo azul e dourado, braceletes e cinto dourados, sandálias azuis.','💇 Franja de todas as skins agora cola na cabeça, sem ficar afastada.','🔫 Agente Sobrevivente redesenhado: cabelo castanho com franja repartida, camiseta preta com alça preta, luvas pretas e escopeta nas costas.']},
+  {v:'v36',t:'8 skins anime, Athena e Agente',i:['💇 Cabelos novos e diferentes em várias skins: Pastel, Menina, Gravata Preta, Atleta Verde, Anjo, Gótica, Gatinha, Marinheira, Ele, Azarel, Tubarão e Comedor.','🌸 8 novas skins femininas, cada uma com penteado próprio: Rabo Baixo, Rosa Maria-Chiquinha, Prata Bagunçada, Laranja Degradê, Azul Franja Lateral, Rosa Chanel, Morena Presilhas e Roxa Franja Lateral (40 🎈 cada).','🔫 O cabelo do Agente Sobrevivente não balança mais.','🔱 Athena redesenhada: cabelo azul curto (chanel), capacete dourado com crista rosa, asas douradas, escudo redondo azul e dourado, braceletes e cinto dourados, sandálias azuis.','💇 Franja de todas as skins agora cola na cabeça, sem ficar afastada.','🔫 Agente Sobrevivente redesenhado: cabelo castanho com franja repartida, camiseta preta com alça preta, luvas pretas e escopeta nas costas.']},
   {v:'v35',t:'Athena, Coliseu e Agente',i:['🔱 Novo mapa secreto: Coliseu de Athena. Reúna as 6 pedras com as letras de ATHENA e os 5 ramos de oliveira, depois vá ao círculo dourado no centro.','⚔️ Nova luta: Athena, a deusa do Coliseu, com cutscene de entrada.','🎁 Vencer Athena dá 5% de chance de ganhar a skin Athena (repetida rende +100 🎈).','😇 Athena agora aparece em "Divindades derrotadas".','🔫 Nova skin: Agente Sobrevivente, com escopeta nas costas e pistola na cintura.']},
   {v:'v29',t:'Bob Verde',i:['🟢 Nova skin: Bob Verde (cabelo loiro curto com franja e agasalho verde).']},
   {v:'v28',t:'Gravata Preta',i:['👔 Nova skin: Gravata Preta (camisa branca, gravata preta e short preto).']},
