@@ -83,6 +83,9 @@ html.rot body{position:fixed;top:0;left:0;transform-origin:0 0}
 </style>
 </head>
 <body>
+<div id="ld" style="position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 40%,#2a1650,#0b0716);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:system-ui,sans-serif;transition:opacity .5s"><div style="font-size:64px;animation:ldb 1s ease-in-out infinite alternate">🤡</div><div style="font-size:24px;font-weight:800;margin:10px 0 16px;letter-spacing:1px">Aventura do Palhaço</div><div style="width:min(260px,70vw);height:10px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden"><i id="ldb" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23c,#ff5a7a);border-radius:9px;transition:width .3s"></i></div><div id="ldt" style="margin-top:12px;font-size:13px;opacity:.75">Carregando...</div></div>
+<style>@keyframes ldb{to{transform:translateY(-14px) rotate(8deg)}}</style>
+<script>(function(){var p=0,t=['Inflando os balões...','Afiando as armas...','Acordando os chefes...','Preparando o mundo...'],i=setInterval(function(){p+=(90-p)*.06;var b=document.getElementById('ldb');if(b)b.style.width=p+'%';var x=document.getElementById('ldt');if(x)x.textContent=t[Math.min(3,p/23|0)];},120);window.ldDone=function(){clearInterval(i);var b=document.getElementById('ldb');if(b)b.style.width='100%';setTimeout(function(){var l=document.getElementById('ld');if(l){l.style.opacity=0;setTimeout(function(){l.remove();},550);}},350);};})();</script>
 <canvas id="c"></canvas>
 <div id="cnt" class="hud hide">Balões 0/6</div>
 <div id="hpbox" class="hud hide"><div id="hpf"></div></div><div id="team" class="hud hide"></div>
@@ -673,11 +676,13 @@ function humanA(id,cu){
   if(C.aura){const ac=hx(C.aura),sh1=new THREE.Mesh(new THREE.SphereGeometry(.5,24,18),new THREE.MeshBasicMaterial({color:ac,transparent:true,opacity:.16,depthWrite:false,side:THREE.BackSide})),sh2=new THREE.Mesh(new THREE.SphereGeometry(.4,20,16),new THREE.MeshBasicMaterial({color:ac,transparent:true,opacity:.14,depthWrite:false}));
     [sh1,sh2].forEach((m,i)=>{m.position.set(0,.8,0);m.scale.set(1,1.6,1);m.userData.fx=1;m.renderOrder=5;m.onBeforeRender=()=>{const t=performance.now()/1000,k=1+Math.sin(t*3+i*1.7)*.07;m.scale.set(k,1.6*(1+Math.sin(t*2.3+i)*.05),k);m.material.opacity=(i?.13:.15)+Math.sin(t*4+i)*.05;};b.add(m);});
     for(let i=0;i<8;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.022,6,6),new THREE.MeshBasicMaterial({color:ac,transparent:true,opacity:.7}));p.userData.fx=1;p.onBeforeRender=()=>{const t=performance.now()/1000+i*1.9,u=(t*.45)%1,a=t*2+i;p.position.set(Math.cos(a)*.34*(1-u*.4),.1+u*1.5,Math.sin(a)*.34*(1-u*.4));p.material.opacity=.8*(1-u);};b.add(p);}}
+  let bu=null;if(false){bu=new THREE.Group();bu.position.set(0,.6,.07);b.add(bu);const bm=new THREE.MeshLambertMaterial({color:new THREE.Color('#'+String(C.of==='d'?C.dr:C.of==='c'?C.jk:(C.vs||C.top)).replace('#',''))});
+    [1,-1].forEach(sx=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.05,14,10),bm);m.position.x=sx*.06;m.scale.set(1,.92,.8);bu.add(m);});bu.userData={c:0,v:0,pv:0,py:0};}
   const bal=new THREE.Group();bal.position.set(-0.45,0.1,0.3);b.add(bal);
   B(bal,0.012,1.1,0.012,WHT,0,0.55,0);
   const bl=new THREE.Mesh(new THREE.SphereGeometry(0.26,16,12),L(0xe8212b));bl.scale.y=1.25;bl.position.y=1.3;bal.add(bl);
   const sh=new THREE.Mesh(new THREE.CircleGeometry(0.3,18),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.25,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=0.02;r.add(sh);
-  r.userData={quad:id==='bcomedor',b,legL:lg[1],legR:lg[0],armR:aS[0],armL:aS[1],bal,hair:hg,hp,sh,cp:CPV,blk:BLK,by:BY,eye:1.5*(1+.1*MK)*(BY+.845+.121*HS-.5+.0)};const ms=[];r.traverse(m=>{if(m.isMesh){m.castShadow=!m.userData.fx;ms.push(m);}});
+  r.userData={quad:id==='bcomedor',bust:bu,b,legL:lg[1],legR:lg[0],armR:aS[0],armL:aS[1],bal,hair:hg,hp,sh,cp:CPV,blk:BLK,by:BY,eye:1.5*(1+.1*MK)*(BY+.845+.121*HS-.5+.0)};const ms=[];r.traverse(m=>{if(m.isMesh){m.castShadow=!m.userData.fx;ms.push(m);}});
   ms.forEach(m=>{if(m.parent===hg||m.parent===hp||m.material.isMeshBasicMaterial)return;m.geometry.computeBoundingSphere();if(m.geometry.boundingSphere.radius>.05)m.add(new THREE.Mesh(m.geometry,OUT));});{const q=1.5*(1+.1*MK),w=C.thin||1;r.scale.set(q*w,q*(C.tall||1),q*w);}return r;
 }
 function human(id,cu){return humanA(id,cu);}
@@ -774,6 +779,10 @@ function anim(o,dt,mv,arO){
       h[1]+=((tx-h[0])*70-h[1]*6)*e;h[0]+=h[1]*e;h[3]+=((tz-h[2])*70-h[3]*6)*e;h[2]+=h[3]*e;}
     u.hp.rotation.x=h[0];u.hp.rotation.z=h[2];
   }else if(u.hair)u.hair.rotation.x=lerp(u.hair.rotation.x,Math.sin(T*4)*0.04+mv*0.2+(air?(up?-0.1:0.3):0));
+  if(u.hair){const g=Math.sin(T*.55)*.5+.5,wd=Math.sin(T*1.9+u.hair.id)*.03*(1+g)+g*.045;u.hair.rotation.z+=(wd-u.hair.rotation.z)*Math.min(1,dt*5);u.hair.rotation.x+=Math.sin(T*2.7+1)*.012*(1+g);}
+  if(u.bust){const q=u.bust.userData,y=o.position.y+u.b.position.y*(o.scale.y||1),v=(y-q.py)/Math.max(dt,.001);q.py=y;const a=Math.max(-60,Math.min(60,(v-q.pv)/Math.max(dt,.001)));q.pv=v;
+    q.v+=(-q.c*260-q.v*9-a*.0009)*dt;q.c=Math.max(-.05,Math.min(.05,q.c+q.v*dt));
+    u.bust.position.y=.6+q.c;u.bust.children.forEach((m,i)=>{m.scale.y=.92*(1+q.c*5);m.position.y=-q.c*.4;m.position.x=(i?-1:1)*(.06+Math.sin(T*(8+mv*10))*.004*mv);});}
   if(u.quad)quadPose(u,dt,mv,air,up,arO);
 }
 function makeCop(sc,col){
@@ -4516,6 +4525,9 @@ function menuTab(t){
 // ===== PATCH NOTES =====
 // Para cada versão nova: adicione um objeto NO TOPO da lista (v = número, t = título, i = itens).
 const PATCHES=[
+  {v:'v25',t:'Ajuste',i:['🗑️ Física do busto removida.']},
+  {v:'v24',t:'Física, vento e carregamento',i:['🎀 Skins femininas ganharam física no busto: balança ao correr e pular.','🍃 Cabelos de homens e mulheres balançam ao vento.','🧍 No menu o personagem fica parado.','⏳ Nova tela de carregamento com barra de progresso.']},
+  {v:'v23',t:'Serafim aparece para a equipe',i:['😇 Corrigido: o Serafim agora nasce no mesmo lugar para todos os jogadores da sala (antes cada um via ele num ponto diferente, ou nem via), então a equipe finalmente se encontra no Reino Divino.']},
   {v:'v22',t:'Serafim em equipe',i:['😇 Online: quando um jogador sobe ao Reino Divino, a equipe toda entra junto.','⏳ O Serafim só aparece quando todos da equipe chegam à colina (espera no máximo 40 segundos).','🤝 O Serafim é o mesmo para todos: um jogador comanda e os outros veem e acertam o mesmo chefe.','🪶 Penas e pilares de luz agora miram em todos os jogadores, não só em um.','❤️ A vida do Serafim aumenta com o tamanho da equipe, como a da Fênix.']},
   {v:'v21',t:'Sistema de patch notes',i:['📋 Nova categoria "Patch notes" na aba Mais com tudo que mudou em cada versão.','🔴 Aviso "novo" na aba Mais quando sai um patch que você ainda não leu.']},
   {v:'v20',t:'Correção do PC nos chefes especiais',i:['🖱️ PC: o mouse agora gira a câmera e o clique ataca nos chefes do mar, da Fênix e do Serafim.','⌨️ Shift para travar a câmera também funciona nesses modos.']},
@@ -5167,7 +5179,7 @@ function loop(now){
       {const ddx=tp.x-pl.position.x,ddz=tp.z-pl.position.z,sy=Math.sin(camYaw),cy=Math.cos(camYaw);$('arrow').style.transform='rotate('+Math.atan2(-ddx*cy+ddz*sy,ddx*sy+ddz*cy)*180/Math.PI+'deg)';}
       {const _d=Math.round(Math.hypot(tp.x-pl.position.x,tp.z-pl.position.z))+' m',_e=$('dist');if(_e._v!==_d){_e._v=_d;_e.textContent=_d;}}
     }
-  }else if(state!=='wat'&&state!=='watcut'&&state!=='phx'&&state!=='phxcut'&&state!=='ser'){pl.rotation.y+=dt*0.9;jy=0;jv=0;air=false;pl.position.y=0;pu.sh.position.y=0.02;pu.sh.scale.setScalar(1);}
+  }else if(state!=='wat'&&state!=='watcut'&&state!=='phx'&&state!=='phxcut'&&state!=='ser'){pl.rotation.y=0;jy=0;jv=0;air=false;pl.position.y=0;pu.sh.position.y=0.02;pu.sh.scale.setScalar(1);}
   for(let i=fx.length-1;i>=0;i--){
     const f=fx[i];f.t+=dt;const p=f.t/f.dur;
     if(p>=1){scene.remove(f.m);f.m.material.dispose();fx.splice(i,1);continue;}
@@ -5285,6 +5297,7 @@ function loop(now){
   if(state==='wat')watPose(dt);poseUpd(dt);renderer.render(scene,cam);
 }
 requestAnimationFrame(loop);
+requestAnimationFrame(()=>requestAnimationFrame(()=>{try{ldDone();}catch(e){}}));
 </script>
 <script>
 (()=>{
@@ -5526,7 +5539,7 @@ function autoJoin(ps){
 // --- semente: mesmo mundo para todos ---
 function mulb(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function seeded(sd,fn){const m=Math.random;Math.random=mulb(sd);try{return fn();}finally{Math.random=m;}}
-['buildMap','placeBalloons','spawnWorld','tvSpawn','startHouse','watSpawn','phxSpawn'].forEach((n,i)=>{
+['buildMap','placeBalloons','spawnWorld','tvSpawn','startHouse','watSpawn','phxSpawn','serSpawn'].forEach((n,i)=>{
   const f=window[n];if(typeof f!=='function')return;
   window[n]=function(){if(!NB.seed)return f.apply(this,arguments);return seeded(NB.seed+(i+1)*7919,()=>f.apply(this,arguments));};
 });
