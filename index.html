@@ -3655,9 +3655,9 @@ function serFrame(dt){
     if(d<5){if(!MNT)serStart();else if(Date.now()-SER.hint>4000){SER.hint=Date.now();serSay('☁️ Desça da montaria para subir as escadas');}}}
   return false;
 }
-function serStart(){
+function serStart(net){
   if(SER.on||!SER.sp||SER.done||state!=='play'||SIT.dir||MNT)return;
-  SER.on=1;bullets.forEach(b=>scene.remove(b.m));bullets.length=0;fx.forEach(f=>{scene.remove(f.m);f.m.material.dispose();});fx.length=0;
+  SER.on=1;SER.t0=Date.now();SER.wt=0;SER.b=null;NETB.ss=null;if(!net){try{NETB.ev('ser');}catch(e){}}bullets.forEach(b=>scene.remove(b.m));bullets.length=0;fx.forEach(f=>{scene.remove(f.m);f.m.material.dispose();});fx.length=0;
   SER.cx=pl.position.x;SER.cz=pl.position.z;
   allies.forEach(a=>{a.o.visible=false;if(a.pet)a.pet.visible=false;});
   phxFlash(1,1);
@@ -3672,9 +3672,45 @@ function serStart(){
 function serBegin(){
   SER.ph='fight';SMU.lvl=1;scene.fog.near=140;scene.fog.far=700;
   const g=makeSerafim();scene.add(g);
-  SER.b={g,hp:160,max:160,dead:0,hit:0,st:'enter',t:7,sc:.3,ph:1,ang:rnd(0,6.28),x:0,y:175,z:0,r:330,acd:2,pcd:4,dt:0};
+  let nn=1;try{nn=NETB.sn?NETB.sn():1;}catch(e){}const hp0=Math.round(160*(1+.6*(Math.max(1,nn)-1)));
+  SER.b={g,hp:hp0,max:hp0,dead:0,hit:0,st:'enter',t:7,sc:.3,ph:1,ang:rnd(0,6.28),x:0,y:175,z:0,r:330,acd:2,pcd:4,dt:0};
   watCutBars(1);serUI().style.display='none';$('srf').style.width='100%';$('srn').textContent='😇 Serafim · Fase 1';
   serSay('☁️ Algo se aproxima por entre as nuvens...');
+}
+
+
+// ===== Serafim em equipe: quem entrou primeiro comanda; os outros espelham e mandam o dano =====
+const serCmd=()=>{try{return !NETB.scmd||NETB.scmd();}catch(e){return true;}};
+function serTgt(){
+  const P0=pl.position,me={x:P0.x+SER.vx*.6,y:P0.y,z:P0.z+SER.vz*.6,id:'me'},R=[];try{if(NETB.stg)NETB.stg().forEach(q=>R.push(q));}catch(e){}
+  if(!R.length)return me;
+  const L=[me].concat(R);SER.tgT=(SER.tgT||0)-1;let c=L.find(q=>q.id===SER.tgId);
+  if(!c||SER.tgT<=0){c=L[Math.floor(Math.random()*L.length)];SER.tgId=c.id;SER.tgT=2;}
+  return c;
+}
+function serFeathers(sx,sy2,sz,yw,vy,vh,n){
+  for(let i=0;i<n;i++){const yaw=yw+(i-(n-1)/2)*.16;
+    const m=new THREE.Mesh(PBX(.35,.12,2.2),new THREE.MeshBasicMaterial({color:i%2?0xffffff:0xffd8c8}));m.scale.setScalar(2.6);m.rotation.order='YXZ';m.rotation.y=yaw;m.rotation.x=-Math.asin(vy);m.position.set(sx,sy2,sz);scene.add(m);
+    SER.fth.push({m,vx:Math.sin(yaw)*vh*38,vy:vy*38,vz:Math.cos(yaw)*vh*38,life:5});}
+}
+function serPillar(x,z){
+  const m=new THREE.Mesh(new THREE.RingGeometry(0,3.2,24),new THREE.MeshBasicMaterial({color:0xffcc55,transparent:true,opacity:.5,side:THREE.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.08,z);scene.add(m);
+  SER.pil.push({m,p:null,x,z,t:0,dmg:0});
+}
+function serApplyDmg(d){
+  const b=SER.b;if(!b||b.dead||b.st==='enter')return;
+  b.hp-=d;b.hit=.15;if(b.hp<=0){b.hp=0;b.dead=1;b.dt=0;serSay('😇 Serafim derrotado!');}
+}
+function serBossMir(b,dt){
+  const w=NETB.ss;
+  b.ang+=(b.ph>=2?.2:.12)*dt;
+  if(!w)return;
+  b.ang+=wAng(w.ang,b.ang)*Math.min(1,dt*6);
+  if(w.mx>0)b.max=w.mx;if(!b.dead)b.hp=w.hp;
+  if(w.ph>b.ph){b.ph=w.ph;SMU.lvl=2;SER.shk=.6;serSay('😇 FASE 2 — o Serafim abriu todas as asas!');}
+  if(w.st==='fight'||w.st==='roar')b.st=w.st;
+  if(w.d&&!b.dead){b.dead=1;b.dt=0;serSay('😇 Serafim derrotado!');}
+  if(b.dead){b.dt+=dt;b.wend=(b.wend||0)+dt;}
 }
 
 // --- coral celestial sintetizado (sem arquivo de áudio) ---
@@ -3737,7 +3773,7 @@ function serAtk(){
   }
 }
 function serUpd(dt){
-  const P0=pl.position,b=SER.b;
+  const P0=pl.position,b=SER.b,cmd=serCmd();
   SER.t+=dt;SER.inv=Math.max(0,SER.inv-dt);SER.cdA-=dt;SER.shk=Math.max(0,SER.shk-dt);
   if(keys.arrowleft)camYaw+=2*dt;if(keys.arrowright)camYaw-=2*dt;camYaw-=PAD.rx*2.8*dt;
   const ix0=joy.x+PAD.x+(keys.d?1:0)-(keys.a?1:0),iz0=joy.y+PAD.y+((keys.arrowdown||keys.s)?1:0)-((keys.arrowup||keys.w)?1:0);
@@ -3749,7 +3785,11 @@ function serUpd(dt){
   if(il>.08)turn(pl,mx,mz);else if(b)pl.rotation.y+=wAng(Math.atan2(b.x-P0.x,b.z-P0.z),pl.rotation.y)*Math.min(1,dt*3);
   anim(pl,dt,Math.min(1,Math.hypot(SER.vx,SER.vz)/9));
   const HX=SXC+SER.H[0],HZ=SZC+SER.H[1];
-  if(SER.ph==='walk'&&Math.hypot(P0.x-HX,P0.z-HZ)<SHR+1)serBegin();
+  if(SER.ph==='walk'&&Math.hypot(P0.x-HX,P0.z-HZ)<SHR+1){let miss=0;try{miss=NETB.sw?NETB.sw(HX,HZ,SHR+1):0;}catch(e){}
+    SER.wt=(SER.wt||0)+dt;
+    if(miss<=0||SER.wt>40)serBegin();
+    else if(Date.now()-(SER.hint2||0)>3500){SER.hint2=Date.now();serSay('⏳ Aguardando a equipe chegar à colina... ('+miss+' faltando)');}
+  }else SER.wt=0;
   // ---- chefe ----
   if(b){
     b.hit=Math.max(0,b.hit-dt);const w=b.ph>=2?.2:.12;
@@ -3757,20 +3797,17 @@ function serUpd(dt){
       if(Math.random()<.6)tvPart(b.x+rnd(-50,50),b.y+rnd(-25,25),b.z+rnd(-50,50),2,0xffffff,3,4,1.6,1,.75);
       if(u>.35)watCutTitle('SERAFIM');
       if(b.t<=0){b.st='fight';b.sc=1;b.acd=2.5;b.pcd=4;watCutBars(0);watCutTitle('');serUI().style.display='block';phxFlash(1,60);setTimeout(()=>phxFlash(0,800),90);serSay('😇 Atire no Serafim enquanto ele gira em volta da colina!');}}
+    else if(!cmd){serBossMir(b,dt);}
     else if(b.st==='roar'){b.t-=dt;b.ang+=w*.4*dt;if(b.t<=0)b.st='fight';}
     else if(!b.dead){
       b.ang+=w*dt;
       if(b.ph===1&&b.hp<=b.max*.5){b.ph=2;SMU.lvl=2;b.st='roar';b.t=2.2;SER.shk=.6;serSay('😇 FASE 2 — o Serafim abriu todas as asas!');}
       b.acd-=dt;b.pcd-=dt;
-      if(b.acd<=0){b.acd=b.ph>=2?1.5:2.3;const n=b.ph>=2?5:3;
-        for(let i=0;i<n;i++){
-          const sx=b.x,sy2=b.y+SBS*.6,sz=b.z,dx=P0.x-sx,dy=P0.y+1-sy2,dz=P0.z-sz,l=Math.hypot(dx,dy,dz)||1,vy=dy/l,yaw=Math.atan2(dx,dz)+(i-(n-1)/2)*.16,vh=Math.sqrt(Math.max(0,1-vy*vy));
-          const m=new THREE.Mesh(PBX(.35,.12,2.2),new THREE.MeshBasicMaterial({color:i%2?0xffffff:0xffd8c8}));m.scale.setScalar(2.6);m.rotation.order='YXZ';m.rotation.y=yaw;m.rotation.x=-Math.asin(vy);m.position.set(sx,sy2,sz);scene.add(m);
-          SER.fth.push({m,vx:Math.sin(yaw)*vh*38,vy:vy*38,vz:Math.cos(yaw)*vh*38,life:5});}}
+      if(b.acd<=0){b.acd=b.ph>=2?1.5:2.3;const n=b.ph>=2?5:3,tg=serTgt(),sx=b.x,sy2=b.y+SBS*.6,sz=b.z,dx=tg.x-sx,dy=tg.y+1-sy2,dz=tg.z-sz,l=Math.hypot(dx,dy,dz)||1,vy=dy/l,vh=Math.sqrt(Math.max(0,1-vy*vy)),yw=Math.atan2(dx,dz);
+        serFeathers(sx,sy2,sz,yw,vy,vh,n);try{if(NETB.srf)NETB.srf(sx,sy2,sz,yw,vy,vh,n);}catch(e){}}
       if(b.pcd<=0){b.pcd=b.ph>=2?3:4.6;const n=b.ph>=2?2:1;
-        for(let i=0;i<n;i++){let x=P0.x+SER.vx*.6+(i?rnd(-6,6):0),z=P0.z+SER.vz*.6+(i?rnd(-6,6):0);const dx=x-HX,dz=z-HZ,dl=Math.hypot(dx,dz);if(dl>SHR-1){x=HX+dx/dl*(SHR-1);z=HZ+dz/dl*(SHR-1);}
-          const m=new THREE.Mesh(new THREE.RingGeometry(0,3.2,24),new THREE.MeshBasicMaterial({color:0xffcc55,transparent:true,opacity:.5,side:THREE.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.08,z);scene.add(m);
-          SER.pil.push({m,p:null,x,z,t:0,dmg:0});}}
+        for(let i=0;i<n;i++){const tg=serTgt();let x=tg.x+(i?rnd(-6,6):0),z=tg.z+(i?rnd(-6,6):0);const dx=x-HX,dz=z-HZ,dl=Math.hypot(dx,dz);if(dl>SHR-1){x=HX+dx/dl*(SHR-1);z=HZ+dz/dl*(SHR-1);}
+          serPillar(x,z);try{if(NETB.srp)NETB.srp(x,z);}catch(e){}}}
     }else{b.dt+=dt;b.wend=(b.wend||0)+dt;}
     b.x=HX+Math.cos(b.ang)*b.r;b.z=HZ+Math.sin(b.ang)*b.r;if(b.st!=='enter')b.y=SBY+Math.sin(T*1.1)*3;
     const g=b.g;g.position.set(b.x,b.y,b.z);g.rotation.y=Math.atan2(HX-b.x,HZ-b.z)+(b.st==='roar'?Math.sin(T*30)*.05:0);
@@ -3793,8 +3830,8 @@ function serUpd(dt){
   // ---- tiros do jogador ----
   for(let i=SER.bolts.length-1;i>=0;i--){const bt=SER.bolts[i];bt.life-=dt;const p=bt.m.position;p.x+=bt.vx*dt;p.y+=bt.vy*dt;p.z+=bt.vz*dt;let hit=false;
     if(b&&!b.dead&&b.st!=='enter'){const SS=SBS*(b.sc||1),gy=b.g.rotation.y,cg=Math.cos(gy),sg=Math.sin(gy),rx=p.x-b.x,rz=p.z-b.z,lx=rx*cg-rz*sg,lz=rx*sg+rz*cg,dx=lx/(SS*14),dy=(p.y-(b.y+SS*2.5))/(SS*8),dz=lz/(SS*4.5);
-      if(dx*dx+dy*dy+dz*dz<1){hit=true;b.hit=.15;b.hp-=bt.d;tvPart(p.x,p.y,p.z,4,0xfff0b0,.18,3,.5,1.5,.8);
-        if(b.hp<=0){b.hp=0;b.dead=1;b.dt=0;serSay('😇 Serafim derrotado!');}}}
+      if(dx*dx+dy*dy+dz*dz<1){hit=true;b.hit=.15;tvPart(p.x,p.y,p.z,4,0xfff0b0,.18,3,.5,1.5,.8);
+        if(cmd)serApplyDmg(bt.d);else{try{if(NETB.srd)NETB.srd(bt.d);}catch(x){}}}}
     if(hit||bt.life<=0||p.y<-2){scene.remove(bt.m);SER.bolts.splice(i,1);}}
   if(b&&b.dead&&b.dt>2.6)serWin();
 }
@@ -4479,6 +4516,7 @@ function menuTab(t){
 // ===== PATCH NOTES =====
 // Para cada versão nova: adicione um objeto NO TOPO da lista (v = número, t = título, i = itens).
 const PATCHES=[
+  {v:'v22',t:'Serafim em equipe',i:['😇 Online: quando um jogador sobe ao Reino Divino, a equipe toda entra junto.','⏳ O Serafim só aparece quando todos da equipe chegam à colina (espera no máximo 40 segundos).','🤝 O Serafim é o mesmo para todos: um jogador comanda e os outros veem e acertam o mesmo chefe.','🪶 Penas e pilares de luz agora miram em todos os jogadores, não só em um.','❤️ A vida do Serafim aumenta com o tamanho da equipe, como a da Fênix.']},
   {v:'v21',t:'Sistema de patch notes',i:['📋 Nova categoria "Patch notes" na aba Mais com tudo que mudou em cada versão.','🔴 Aviso "novo" na aba Mais quando sai um patch que você ainda não leu.']},
   {v:'v20',t:'Correção do PC nos chefes especiais',i:['🖱️ PC: o mouse agora gira a câmera e o clique ataca nos chefes do mar, da Fênix e do Serafim.','⌨️ Shift para travar a câmera também funciona nesses modos.']},
   {v:'v19',t:'Divindades derrotadas',i:['😇 Nova categoria "Divindades derrotadas" na aba Mais, para chefes do céu e deuses da mitologia.','🖐️ Mão de Deus e Serafim já aparecem nela.']},
@@ -5306,7 +5344,7 @@ function sync(){
 function pres(){
   if(!ST.room)return;
   const play=state==='play'||state==='wat'||state==='watcut'||state==='phx'||state==='phxcut'||state==='ser';
-  const p={n:ST.nick,id:save.sel,st:play?1:0,sd:NB.sd|0,ch:save.ch|0,ho:hostFlag()?1:0,bk:bkl(),jy:+jy.toFixed(2),mt:MNT?(MNT.id|0):-1,ms:MNT?(MNT.k==='h'?save.mh:save.md):'',lv:(LIVE.includes(state)||state==='cred')?1:0,sp:state==='spec'?1:0,cr:(state==='cred'&&RUN.rdy)?1:0,gm:save.gm|0,mp:save.map|0,wa:(state==='wat'||state==='watcut')?(WAT.t0||1):0,pa:(state==='phx'||state==='phxcut')?(PHX.t0||1):0,wp:save.wep,ws:save.wsk,pt:save.pet,hp:Math.round(P.hp),mx:Math.round(P.max),cu:(save.cu&&typeof save.cu==='object')?save.cu:null};
+  const p={n:ST.nick,id:save.sel,st:play?1:0,sd:NB.sd|0,ch:save.ch|0,ho:hostFlag()?1:0,bk:bkl(),jy:+jy.toFixed(2),mt:MNT?(MNT.id|0):-1,ms:MNT?(MNT.k==='h'?save.mh:save.md):'',lv:(LIVE.includes(state)||state==='cred')?1:0,sp:state==='spec'?1:0,cr:(state==='cred'&&RUN.rdy)?1:0,gm:save.gm|0,mp:save.map|0,wa:(state==='wat'||state==='watcut')?(WAT.t0||1):0,pa:(state==='phx'||state==='phxcut')?(PHX.t0||1):0,sa:state==='ser'?(SER.t0||1):0,wp:save.wep,ws:save.wsk,pt:save.pet,hp:Math.round(P.hp),mx:Math.round(P.max),cu:(save.cu&&typeof save.cu==='object')?save.cu:null};
   if(pl){p.x=+pl.position.x.toFixed(2);p.y=+pl.position.y.toFixed(2);p.z=+pl.position.z.toFixed(2);p.r=+pl.rotation.y.toFixed(2);}
   const s=JSON.stringify(p);if(s===ST.ls)return;ST.ls=s;ST.room.presence(p).catch(()=>{});
 }
@@ -5587,6 +5625,24 @@ NB.ptg=()=>{const o=[];if(!ST.room||!(NB.sd>0))return o;
   return o;};
 NB.pd=d=>{if(!ST.room||!(NB.sd>0))return;ST.room.emit('pd',{sd:NB.sd,d:+d||0}).catch(()=>{});};
 NB.pf=(x,y,z,r)=>{if(!ST.room||!(NB.sd>0))return;ST.room.emit('pf',{sd:NB.sd,x:+x||0,y:+y||0,z:+z||0,r:+r||3.5}).catch(()=>{});};
+// --- Serafim (céu): quem entrou primeiro comanda; os outros copiam e mandam o dano ---
+NB.scid=()=>{
+  const me=String(myId());if(!ST.room||!(NB.sd>0))return me;
+  let best=(state==='ser')?[SER.t0||1,me]:null;
+  ST.room.peers().forEach(p=>{if(p.isMe||!p.presence)return;const pr=p.presence;if((pr.sd|0)!==(NB.sd|0)||!pr.sa||(pr.hp||0)<=0)return;
+    const c=[+pr.sa,String(p.peer)];if(!best||c[0]<best[0]||(c[0]===best[0]&&c[1]<best[1]))best=c;});
+  return best?best[1]:me;
+};
+NB.scmd=()=>{if(!ST.room||!(NB.sd>0))return true;return NB.scid()===String(myId());};
+NB.sn=()=>{if(!ST.room||!(NB.sd>0))return 1;let n=1;ST.room.peers().forEach(p=>{if(!p.isMe&&p.presence&&(p.presence.sd|0)===(NB.sd|0)&&p.presence.sa)n++;});return n;};
+NB.sw=(hx,hz,rad)=>{if(!ST.room||!(NB.sd>0))return 0;let m=0;
+  ST.rem.forEach(r=>{const p=r.pr||{};if((p.sd|0)!==(NB.sd|0)||!p.sa||(p.hp||0)<=0)return;if(Math.hypot(r.o.position.x-hx,r.o.position.z-hz)>rad)m++;});return m;};
+NB.stg=()=>{const o=[];if(!ST.room||!(NB.sd>0))return o;
+  ST.rem.forEach((r,pk)=>{const p=r.pr||{};if((p.sd|0)!==(NB.sd|0)||!p.sa||(p.hp||0)<=0||!r.o.visible)return;o.push({x:r.o.position.x,y:r.o.position.y,z:r.o.position.z,id:String(pk)});});
+  return o;};
+NB.srd=d=>{if(!ST.room||!(NB.sd>0))return;ST.room.emit('srd',{sd:NB.sd,d:+d||0}).catch(()=>{});};
+NB.srf=(x,y,z,yw,vy,vh,n)=>{if(!ST.room||!(NB.sd>0))return;ST.room.emit('srf',{sd:NB.sd,x:+x||0,y:+y||0,z:+z||0,yw:+yw||0,vy:+vy||0,vh:+vh||0,n:n|0}).catch(()=>{});};
+NB.srp=(x,z)=>{if(!ST.room||!(NB.sd>0))return;ST.room.emit('srp',{sd:NB.sd,x:+x||0,z:+z||0}).catch(()=>{});};
 NB.bk=e=>{if(!ST.room||!(NB.sd>0)||NB.force)return;const k=bkey(e);if(!k)return;NB.dk.add(k);const sd=NB.sd,go=()=>{if(ST.room&&NB.sd===sd)ST.room.emit('bk',{sd,k}).catch(()=>{});};go();setTimeout(go,600);setTimeout(go,2000);};
 NB.ev=n=>{if(ST.room&&NB.sd>0)ST.room.emit(n,{sd:NB.sd}).catch(()=>{});};
 function bindNet(){
@@ -5628,6 +5684,16 @@ function bindNet(){
   R.on('wd',m=>{if(m.isMe)return;const d=m.data;if(!sdok(d)||state!=='wat'||!NB.wcmd())return;const dm=Math.max(0,Math.min(80,+d.d||0));if(dm>0)try{watRecvDmg(d.w?1:0,dm);}catch(e){}});
   R.on('wfx',m=>{if(m.isMe)return;const d=m.data;if(!sdok(d)||state!=='wat')return;try{watSlamFx(+d.x||0,+d.y||0,+d.z||0);}catch(e){}});
   R.on('phx',m=>{if(m.isMe||!sdok(m.data))return;try{if(OW()&&PHX.sp&&!PHX.done&&!PHX.on&&state==='play')phxStart(1);}catch(e){}});
+  R.on('ser',m=>{if(m.isMe||!sdok(m.data))return;try{if(OW()&&SER.sp&&!SER.done&&!SER.on&&state==='play'&&!MNT&&!SIT.dir)serStart(1);}catch(e){}});
+  R.on('srs',m=>{
+    if(m.isMe)return;const d=m.data;if(!sdok(d))return;
+    if(String(NB.scid())!==String(m.peer))return;
+    const n=v=>+v||0;
+    NB.ss={ang:n(d.ang),hp:n(d.hp),mx:n(d.mx),d:d.d?1:0,st:String(d.st).slice(0,8),ph:Math.max(1,Math.min(2,d.ph|0)),t:performance.now()};
+  });
+  R.on('srd',m=>{if(m.isMe)return;const d=m.data;if(!sdok(d)||state!=='ser'||!NB.scmd())return;const dm=Math.max(0,Math.min(80,+d.d||0));if(dm>0)try{serApplyDmg(dm);}catch(e){}});
+  R.on('srf',m=>{if(m.isMe)return;const d=m.data;if(!sdok(d)||state!=='ser'||!SER.b)return;try{serFeathers(+d.x||0,+d.y||0,+d.z||0,+d.yw||0,Math.max(-1,Math.min(1,+d.vy||0)),Math.max(0,Math.min(1,+d.vh||0)),Math.max(1,Math.min(7,d.n|0)));}catch(e){}});
+  R.on('srp',m=>{if(m.isMe)return;const d=m.data;if(!sdok(d)||state!=='ser'||!SER.b)return;try{serPillar(+d.x||0,+d.z||0);}catch(e){}});
   R.on('ps',m=>{
     if(m.isMe)return;const d=m.data;if(!sdok(d))return;
     if(String(NB.pcid())!==String(m.peer))return;
@@ -5703,6 +5769,10 @@ function netTick(now,dt){
   if(state==='wat'&&WAT.on&&WAT.kr&&WAT.sk&&NB.wcmd()&&now-(ST.wt||0)>100){
     ST.wt=now;const k=WAT.kr,s=WAT.sk,f=v=>+(+v).toFixed(2),pa=k.pa;
     ST.room.emit('ws',{sd:NB.sd,k:{x:f(k.x),y:f(k.y),z:f(k.z),r:f(k.g.rotation.y),hp:f(k.hp),mx:f(k.max),d:k.dead?1:0,pa:pa?{k:pa.k,st:pa.st,r:f(pa.r),tl:[f(pa.tl.x),f(pa.tl.y),f(pa.tl.z)]}:0},s:{x:f(s.x),y:f(s.y),z:f(s.z),yw:f(s.yaw),pt:f(s.pit),hp:f(s.hp),mx:f(s.max),d:s.dead?1:0,st:s.st,o:f(s.g.userData.open)}}).catch(()=>{});
+  }
+  if(state==='ser'&&SER.on&&SER.b&&NB.scmd()&&now-(ST.sst||0)>100){
+    ST.sst=now;const b=SER.b,f=v=>+(+v).toFixed(2);
+    ST.room.emit('srs',{sd:NB.sd,ang:f(b.ang),hp:f(b.hp),mx:f(b.max),d:b.dead?1:0,st:b.st,ph:b.ph}).catch(()=>{});
   }
   if(state==='phx'&&PHX.on&&PHX.b&&NB.pcmd()&&now-(ST.pt||0)>100){
     ST.pt=now;const b=PHX.b,f=v=>+(+v).toFixed(2);
