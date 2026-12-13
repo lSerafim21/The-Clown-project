@@ -140,7 +140,9 @@ html.rot body{position:fixed;top:0;left:0;transform-origin:0 0}
       <h3>Câmera</h3><div class="row" id="cams"></div>
       <h3>Mira</h3><div class="row" id="xss"></div><div class="row" id="xcs" style="margin-top:6px"></div><div class="row" id="xzs" style="margin-top:6px"></div>
       <p>Prévia: <span id="xprev">+</span></p>
+      <h3>📋 Patch notes <span id="pnv" style="opacity:.7;font-weight:600"></span></h3><div id="pnl" style="text-align:left"></div>
       <h3>Troféus</h3><div class="row" id="trs"></div>
+      <h3>Divindades derrotadas <span id="dvc" style="opacity:.7;font-weight:600"></span></h3><div class="row" id="dvs"></div>
       <h3>Save</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="card" style="flex-direction:row" onclick="svOpen(0)">💾 Exportar save</button><button class="card" style="flex-direction:row" onclick="svOpen(1)">📂 Importar save</button></div>
       <h3>Como jogar</h3><p style="text-align:left;opacity:.85">Junte balões, derrote o chefe do mapa e desbloqueie skins, pets e armas. No Speedrun mode, explore, monte cavalos e dragões e derrote 3 chefes exclusivos. No Mundo aberto, a floresta é infinita e cada chunk pode gerar chefes aleatórios. Na história, vença um capítulo para liberar o próximo (são 10). Esquerda: andar · Direita: girar a câmera · ⬆️ pular.</p>
     </div>
@@ -4405,7 +4407,17 @@ function pcards(){
     box.appendChild(d);
   });
 }
-function rankUI(){
+// Divindades: chefes do céu e deuses da mitologia. Para adicionar um novo, basta incluir uma linha aqui.
+const DIVS=[
+  {id:'hand',n:'Mão de Deus',e:'🖐️',d:'Chefe do céu',ok:()=>(save.st.bm[5]||0)>=1},
+  {id:'ser',n:'Serafim',e:'😇',d:'Anjo do Speedrun mode',ok:()=>(save.st.ser||0)>=1}
+];
+function divUI(){
+  const b=$('dvs');if(!b)return;b.innerHTML='';let n=0;
+  DIVS.forEach(v=>{const o=!!v.ok();if(o)n++;const d=document.createElement('div');d.className='card'+(o?' sel':' lock');d.innerHTML='<b>'+(o?v.e+' '+v.n:'🔒 ???')+'</b><span>'+(o?'Derrotado':v.d)+'</span>';b.appendChild(d);});
+  $('dvc').textContent=n+'/'+DIVS.length;
+}
+function rankUI(){divUI();
   const r=rankOf(save.tr),n=RANKS[r+1];
   $('rank').innerHTML='<span style="color:'+RANKS[r].c+'">'+RANKS[r].n+'</span> · 🏆 '+save.tr+(n?' (próx. '+n.n+': '+n.t+')':' (máximo)')+(save.rk&&save.tr>0?' · chefes da Missão: +'+Math.round(Math.min(RK_CAP,save.tr*RK_PER)*100)+'% dano e resistência':'');
   const b=$('trs');b.innerHTML='';
@@ -4464,6 +4476,25 @@ function menuTab(t){
   $('mbody').scrollTop=0;
   if(POSEPV){POSEPV=null;try{poseCards();}catch(e){}}
 }
+// ===== PATCH NOTES =====
+// Para cada versão nova: adicione um objeto NO TOPO da lista (v = número, t = título, i = itens).
+const PATCHES=[
+  {v:'v21',t:'Sistema de patch notes',i:['📋 Nova categoria "Patch notes" na aba Mais com tudo que mudou em cada versão.','🔴 Aviso "novo" na aba Mais quando sai um patch que você ainda não leu.']},
+  {v:'v20',t:'Correção do PC nos chefes especiais',i:['🖱️ PC: o mouse agora gira a câmera e o clique ataca nos chefes do mar, da Fênix e do Serafim.','⌨️ Shift para travar a câmera também funciona nesses modos.']},
+  {v:'v19',t:'Divindades derrotadas',i:['😇 Nova categoria "Divindades derrotadas" na aba Mais, para chefes do céu e deuses da mitologia.','🖐️ Mão de Deus e Serafim já aparecem nela.']},
+  {v:'v18',t:'Devorador',i:['✏️ "Comedor de C" agora se chama Devorador.','🐾 Nova animação de correr de quatro, na skin e no chefe.','🛏️ Nova cutscene: o Devorador dorme numa cama, acorda, levanta, ruge e corre de quatro.','🎵 Nova música de ação para o chefe Devorador.']}
+];
+function patchSeen(){try{localStorage.setItem('av-patch',PATCHES[0].v);}catch(e){}const t=$('tb-more'),d=t&&t.querySelector('.pnd');if(d)d.remove();}
+function patchUI(){
+  const b=$('pnl');if(!b)return;b.innerHTML='';$('pnv').textContent=PATCHES[0].v;
+  PATCHES.forEach((x,k)=>{const d=document.createElement('details');if(k===0)d.open=true;d.style.cssText='margin:4px 0;background:rgba(255,255,255,.07);border-radius:10px;padding:6px 10px';
+    d.innerHTML='<summary style="cursor:pointer;font-weight:700">'+x.v+' · '+x.t+(k===0?' <span style="color:var(--gold)">(atual)</span>':'')+'</summary><ul style="margin:6px 0 2px 18px;padding:0;opacity:.9">'+x.i.map(i=>'<li>'+i+'</li>').join('')+'</ul>';b.appendChild(d);});
+  let seen=null;try{seen=localStorage.getItem('av-patch');}catch(e){}
+  if(seen!==PATCHES[0].v){const t=$('tb-more');if(t&&!t.querySelector('.pnd')){const d=document.createElement('i');d.className='pnd';d.style.cssText='position:absolute;top:2px;right:6px;width:9px;height:9px;border-radius:50%;background:#ff3b3b';t.style.position='relative';t.appendChild(d);}
+    setTimeout(()=>{try{toast('📋 Novo patch '+PATCHES[0].v+': veja em Mais › Patch notes');}catch(e){}},1500);}
+}
+{const _mt=menuTab;menuTab=function(t){_mt(t);if(t==='more')patchSeen();};}
+patchUI();
 MTABS.forEach(k=>$('tb-'+k).addEventListener('click',()=>menuTab(k)));
 menuTab((()=>{try{return localStorage.getItem('av-tab');}catch(e){return'play';}})()||'play');
 $('go').addEventListener('click',()=>{
@@ -4625,6 +4656,9 @@ function quitUi(){
 
 // ===== CONTROLE PC (WASD + mouse + trava do Shift) =====
 const PCM={want:0,rb:0,lb:0,rel:0,pc:0};
+// REGRA: todo chefe com mecânica nova (voo, nado etc.) usa um state próprio. Inclua-o aqui para o PC
+// conseguir girar a câmera (mouse/Shift) e atacar (clique); depois confira o attack() e o toque também.
+const PCST=()=>state==='play'||state==='wat'||state==='phx'||state==='ser';
 (function(){
   const SENS=0.0028,isUI=t=>!!(t&&t.closest&&t.closest('button,#panel,#gpanel,#dlg,#msg,#svbox,input,textarea,select,a'));
   const reqLock=()=>{try{const r=document.body.requestPointerLock&&document.body.requestPointerLock();if(r&&r.catch)r.catch(()=>{});}catch(_){}};
@@ -4632,12 +4666,12 @@ const PCM={want:0,rb:0,lb:0,rel:0,pc:0};
   let badge=null;
   function badgeUpd(){
     if(!badge){badge=document.createElement('div');badge.style.cssText='position:fixed;right:8px;bottom:6px;z-index:150;font:700 12px system-ui;color:#fff;background:rgba(0,0,0,.55);padding:3px 9px;border-radius:8px;pointer-events:none';document.body.appendChild(badge);}
-    const show=PCM.pc&&state==='play'&&!document.documentElement.classList.contains('padmode');badge.style.display=show?'block':'none';
+    const show=PCM.pc&&PCST()&&!document.documentElement.classList.contains('padmode');badge.style.display=show?'block':'none';
     if(show)badge.textContent=PCM.want?'🔒 Câmera travada — Shift para soltar':'🖱️ Shift = travar câmera';
   }
   window.addEventListener('keydown',e=>{
     PCM.pc=1;
-    if(e.key!=='Shift'||e.repeat||state!=='play')return;
+    if(e.key!=='Shift'||e.repeat||!PCST())return;
     const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
     PCM.want=PCM.want?0:1;
     if(PCM.want){reqLock();toast('🔒 Câmera travada: o mouse gira a câmera');}
@@ -4650,7 +4684,7 @@ const PCM={want:0,rb:0,lb:0,rel:0,pc:0};
   });
   window.addEventListener('mousemove',e=>{
     PCM.pc=1;
-    if(state!=='play'||!(PCM.want||PCM.rb))return;
+    if(!PCST()||!(PCM.want||PCM.rb))return;
     const mx=e.movementX||0,my=e.movementY||0,rot=document.documentElement.classList.contains('rot');
     const dx=rot?my:mx,dy=rot?-mx:my;
     camYaw-=dx*SENS;
@@ -4659,8 +4693,8 @@ const PCM={want:0,rb:0,lb:0,rel:0,pc:0};
   window.addEventListener('mousedown',e=>{
     PCM.pc=1;
     if(isUI(e.target))return;
-    if(e.button===2){PCM.rb=1;if(state==='play')reqLock();return;}
-    if(e.button===0&&state==='play'){
+    if(e.button===2){PCM.rb=1;if(PCST())reqLock();return;}
+    if(e.button===0&&PCST()){
       if(PCM.want&&!document.pointerLockElement)reqLock();
       PCM.lb=1;attack();
     }
@@ -4669,17 +4703,17 @@ const PCM={want:0,rb:0,lb:0,rel:0,pc:0};
     if(e.button===0)PCM.lb=0;
     if(e.button===2){PCM.rb=0;if(!PCM.want)relLock();}
   });
-  window.addEventListener('contextmenu',e=>{if(state==='play'&&!isUI(e.target))e.preventDefault();});
+  window.addEventListener('contextmenu',e=>{if(PCST()&&!isUI(e.target))e.preventDefault();});
   window.addEventListener('blur',()=>{PCM.lb=PCM.rb=0;});
   // o personagem olha para onde a câmera/mouse aponta enquanto a trava está ligada
   const _turn=turn;
-  turn=function(o,vx,vz){if(o===pl&&PCM.want&&state==='play'&&!HUG.on)return;_turn(o,vx,vz);};
+  turn=function(o,vx,vz){if(o===pl&&PCM.want&&PCST()&&!HUG.on)return;_turn(o,vx,vz);};
   const _pp=window.padPoll;
   window.padPoll=function(dt){
     if(_pp)_pp(dt);
     badgeUpd();
-    if(state!=='play'){if(document.pointerLockElement)relLock();PCM.lb=PCM.rb=0;return;}
-    updLT(dt);
+    if(!PCST()){if(document.pointerLockElement)relLock();PCM.lb=PCM.rb=0;return;}
+    if(state==='play')updLT(dt);
     if(pl){pl.rotation.order='YXZ';pl.rotation.x+=(0-pl.rotation.x)*Math.min(1,dt*8);}
     if(PCM.want&&!HUG.on&&pl){let d=camYaw-pl.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));pl.rotation.y+=d*Math.min(1,dt*14);}
     if(PCM.lb&&!HUG.on)attack();       // segurar o clique = atirar em sequência
