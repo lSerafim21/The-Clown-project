@@ -264,7 +264,7 @@ const SKINS=[{id:'pastel',n:'Pastel',c:0},{id:'prata',n:'Prata',c:0},{id:'clown'
 // of: 'c' = roupa da Pastel · 'd' = vestido · 'm' = uniforme (camisa, colete, calça)
 const DA={sk:'f0c9a2',ey:'3a7bd5',hr:['2a1a14'],bt:'222228',top:'ffffff',jk:'888888',sh:'333a44',pk:'888888',so:'ffffff',sp:'16161c',ac:'ffffff',dr:'ffffff',es:'ffffff',style:'short',of:'m'};
 const CH={
-agente:{male:1,sk:'efc9a8',ey:'6a8aa6',hr:['9a7a4e','b8996a','d4bc8e'],style:'short',of:'m',top:'141418',sh:'141418',sl:'141418',pn:1,bt:'2a1c12',gl:'1a1a1e',belt:'4a2e1a',beltw:'6a4428',harn:'6a4428',brace:'1a1a1e',gun:1,tall:1.02},
+agente:{male:1,sk:'efc9a8',ey:'6a8aa6',hr:['4e3822','6a4e30','8a6a44'],style:'leon',crop:1,of:'m',top:'141418',sh:'141418',sl:'efc9a8',pn:1,bt:'1a1a1e',gl:'1a1a1e',belt:'1a1a1e',beltw:'2a2a30',harn:'6a4428',brace:'1a1a1e',gun:1,tall:1.02},
 bobverde:{sk:'f2d6c8',ey:'7a5a3a',hr:['c8b890','d6c8a2','e4d8b8'],style:'short',of:'c',top:'f0e8d0',jk:'2a4a30',sh:'1f3a26',pk:'2a4a30',bt:'f0e8d0',so:'f0e8d0',sp:'1f3a26',gl:'2a4a30'},
 gravata:{sk:'f1d3bd',ey:'2a1a12',hr:['1c1410','2a1e18','3a2a22'],style:'wavy',of:'m',top:'f6f6f8',sh:'17171c',sl:'f6f6f8',bt:'17171c',gl:'f1d3bd',shirt:'f6f6f8',tie:'1c1c22',belt:'17171c',beltw:'c0c0c8'},
 atleta:{sk:'f6dcd0',ey:'b07a4a',hr:['c9a878','d8bc92','e8d0aa'],style:'wavy',of:'c',top:'f4f1e8',jk:'2f6a3a',sh:'24502c',pk:'2f6a3a',bt:'f4f1e8',so:'f4f1e8',sp:'24502c',gl:'2f6a3a'},
@@ -411,7 +411,7 @@ function makeShark(){
   r.scale.setScalar(1.65);
   return r;
 }
-CH.athena={sk:'f6e0d0',ey:'4aa0ff',hr:['1a48d0','2f6ef0','7ab0ff'],style:'long',of:'d',dr:'f6f2e6',so:'c9a24a',sp:'c9a24a',bt:'f6f2e6',gl:'f6f2e6',hat:'crown',hc:'e0b84a',collar:'e0b84a',hem:'e0b84a',cape:'2a5ab8'};
+CH.athena={sk:'f6e0d0',ey:'4aa0ff',hr:['1b3fa8','2f63d8','6fa4ff'],style:'bob',hs:.01,of:'d',dr:'f6f2e6',so:'f6e0d0',sp:'f6e0d0',bt:'3a62c8',gl:'f6e0d0',hat:'athelm',hc:'e0b84a',collar:'e0b84a',hem:'e0b84a',belt:'e0b84a',beltw:'e0b84a',brace:'e0b84a',wing:'e0b84a',shield:1};
 CH.bathena=Object.assign({},CH.athena,{spear:'e0b84a'});
 function humanA(id,cu){
   if(id==='bshark')return makeShark();
@@ -514,7 +514,7 @@ function humanA(id,cu){
   HW=HS;HAIR=1;const hg=pv(0,1.0,0),gr=a=>(i,n)=>hx(i<n*a?C.hr[0]:i<n*.75?C.hr[1]:C.hr[2]),H0=C.hr[0],S=C.style,hp=pv(0,1.0,0);
   if(S!=='bald'&&S!=='mohawk'){
     lf(pf([[1.612,0,0,.008],[1.600,.045,.05,.008],[1.568,.086,.098,.014],[1.530,.102,.110,.022],[1.490,.105,.111,.030],[1.450,.101,.104,.036],[1.410,.088,.088,.040],[1.385,.060,.060,.042]]),H0,hg,20,[0,1]);
-    if(!C.crop||C.fl)for(let i=0;i<11;i++){const x=-.1+i*.02;st([[x,-.07,1.597],[x*1.04,-.106,1.565],[x*1.06,-.112,1.525],[x*1.08+(i%2?.006:-.006),-.108,1.488-(i%3)*.012+(S=='algail'?.04:0)]].map(q=>[q[0],q[1],1.597-(1.597-q[2])*(C.fl||1)]),.019,.008,[1,1.05,.9,.4],H0,hg,0,9);}
+    if(!C.crop||C.fl)for(let i=0;i<11;i++){const x=-.1+i*.02;st([[x,-.06,1.597],[x*1.03,-.089,1.565],[x*1.05,-.098,1.525],[x*1.07+(i%2?.006:-.006),-.094,1.488-(i%3)*.012+(S=='algail'?.04:0)]].map(q=>[q[0],q[1],1.597-(1.597-q[2])*(C.fl||1)]),.016,.006,[1,1.05,.9,.4],H0,hg,0,9);}
     if(S!=='algail'&&!C.crop)st([[.0,.02,1.605],[.018,-.01,1.68],[-.022,-.03,1.735],[.012,-.045,1.775]].map(q=>[q[0],q[1],1.605+(q[2]-1.605)*(C.hs||1)]),.012,.008,[1,1,.8,.2],H0,hg,0,8);
     if(!MK&&!C.crop)[1,-1].forEach(s=>[0,1].forEach(j=>st([[s*(.094+j*.007),-.03,1.55],[s*(.104+j*.008),-.05,1.46],[s*(.108+j*.006),-.035,1.36],[s*(.11+j*.006),-.02,1.28]],.014,.007,[1,1.1,1,.5],H0,hg,0,10)));
   }
@@ -542,6 +542,13 @@ function humanA(id,cu){
     for(let i=0;i<9;i++){const x=-.09+i*.0225;st([[x,.075,1.52],[x*1.1,.1,1.36],[x*1.15,.1,1.2]],.028,.014,[1,1.05,.5],'ffffff',hp,gr(.5),12);}
     for(let j=0;j<8;j++){const z=1.42-j*.085,k=1-j*.04;st([[.13,.06,z+.05],[.17+(j%2?.018:-.018),.06,z],[.13,.06,z-.05]],.045*k,.04*k,[1,1.15,1],'ffffff',hp,gr(.5),10);}
     [1,-1].forEach(s=>st([[s*.1,-.07,1.5],[s*.115,-.06,1.4],[s*.12,-.03,1.28]],.02,.012,[1,1.05,.4],'ffffff',hp,gr(.5),10));
+  }else if(S=='bob'){
+    for(let i=0;i<26;i++){const x=-.1+i*.0078;st([[x,.075,1.52],[x*1.1,.105,1.4],[x*1.18,.11,1.3],[x*1.05,.095,1.26]],.036,.017,[1,1.1,1.1,.3],'ffffff',hp,gr(.45),14);}
+    [1,-1].forEach(sg=>{for(let j=0;j<7;j++){const x=sg*(.115+.0065*j);st([[x,.02,1.5],[x*1.05,-.01,1.38],[x*1.02,-.015,1.3],[x*.9,-.01,1.26]],.02,.012,[1,1.1,1,.3],'ffffff',hp,gr(.4),12);}});
+  }else if(S=='leon'){
+    for(let k=0;k<11;k++){const t=(k-5)/5,x=t*.095-.012*(1-Math.abs(t));st([[t*.05,-.01,1.6],[x*.8,-.095,1.56],[x*1.02+t*.012,-.102,1.535],[x*1.1+t*.03,-.098,1.51-Math.abs(t)*.045+(k%3)*.012]],.02,.007,[1,1.05,.9,.25],'ffffff',hp,gr(.4),10);}
+    [1,-1].forEach(sg=>{for(let k=0;k<3;k++)st([[sg*(.098+k*.006),-.03,1.55],[sg*(.112+k*.004),-.035,1.47],[sg*(.112+k*.004),-.025,1.41]],.016,.008,[1,1,.3],'ffffff',hp,gr(.5),9);});
+    for(let i=0;i<10;i++){const x=-.085+i*.019;st([[x,.075,1.53],[x*1.1,.104,1.46],[x*1.1,.1,1.42]],.03,.012,[1,1,.3],'ffffff',hp,gr(.5),10);}
   }else if(S=='puff'){
     [1,-1].forEach(s=>el([s*.115,.005,1.61],.058,.058,.058,H0,hg,8,12));
   }else if(S=='spiky'){
@@ -574,7 +581,10 @@ function humanA(id,cu){
   else if(hat=='pirate'){pm(PS,hc,0,1.06,0,.17,.03,.17);pm(PH,hc,0,1.04,0,.115,.09,.115);pm(PS,'ffffff',0,1.1,.11,.02,.02,.008);}
   else if(hat=='bandana'){tor(hc,.095,.015,1.045,.98,1.1);pm(PS,hc,0,1.035,-.115,.03,.035,.025);[1,-1].forEach(s=>{const m=pm(PK,hc,s*.02,.98,-.125,.018,.1,.01);m.rotation.z=Math.PI+s*.25;});}
   else if(hat=='phones'){const a=new THREE.Mesh(new THREE.TorusGeometry(.125,.012,6,18,Math.PI),mt(hc));a.position.set(0,.985,0);hsc(a);b.add(a);[1,-1].forEach(s=>{const c=pm(PC,hc,s*.115,.985,0,.04,.03,.04);c.rotation.z=Math.PI/2;});}
-  else if(hat=='crown'){pm(PC,hc,0,1.085,0,.09,.06,.09);for(let i=0;i<5;i++){const a=i*Math.PI*2/5;pm(PK,hc,Math.sin(a)*.08,1.145,Math.cos(a)*.08,.022,.07,.022);}}
+  else if(hat=='athelm'){pm(PH,hc,0,1.03,0,.124,.135,.124);tor(hc,.126,.014,1.035,1,1.02);pm(PB,hc,0,1.0,.122,.012,.06,.008);
+    [1,-1].forEach(sg=>{const w=pm(PK,hc,sg*.14,1.1,.0,.03,.11,.012);w.rotation.z=-sg*.9;const w2=pm(PK,hc,sg*.14,1.06,-.04,.025,.09,.01);w2.rotation.z=-sg*1.1;});
+    for(let i=0;i<8;i++){const t=i/7,m=pm(PK,'e8287c',0,1.16+Math.sin(t*Math.PI)*.06,.07-t*.26,.04+Math.sin(t*Math.PI)*.015,.2-t*.04,.02);m.rotation.x=-.9-t*.9;}
+    pm(PS,'e8287c',0,1.14,.0,.018,.04,.1);}else if(hat=='crown'){pm(PC,hc,0,1.085,0,.09,.06,.09);for(let i=0;i<5;i++){const a=i*Math.PI*2/5;pm(PK,hc,Math.sin(a)*.08,1.145,Math.cos(a)*.08,.022,.07,.022);}}
   else if(hat=='astro'){const g=new THREE.Mesh(PS,new THREE.MeshLambertMaterial({color:0xbfe6ff,transparent:true,opacity:.3,depthWrite:false,side:THREE.DoubleSide}));g.position.set(0,.99,0);g.scale.set(.17,.185,.175);hsc(g);b.add(g);pm(PC,'ffffff',0,.83,0,.1,.04,.1);}
   else if(hat=='robot'){pm(PC,'555a62',0,1.165,0,.006,.1,.006);pm(PS,hc,0,1.225,0,.022,.022,.022,1);pm(PS,hc,0,.968,.07,.098,.026,.045,1);}
   else if(hat=='dino'){pm(PH,hc,0,1.03,0,.122,.13,.122);[0,1,2].forEach(i=>pm(PK,'ffd23f',0,1.185-i*.005,.05-i*.06,.016,.065,.026));[1,-1].forEach(s=>{pm(PS,'ffffff',s*.05,1.12,.085,.025,.025,.02);pm(PS,'111111',s*.05,1.12,.1,.012,.012,.008);});}
@@ -695,6 +705,11 @@ function humanA(id,cu){
   if(C.brace){[0,1].forEach(i=>{const s2=i?-1:1,w=new THREE.Mesh(PC,mt(C.brace));w.scale.set(.036,.05,.036);w.position.set(s2*.026,-.5,0);aS[i].add(w);const an=new THREE.Mesh(PC,mt(C.brace));an.scale.set(.05,.04,.05);an.position.set(-s2*.005,-.68,0);lg[i].add(an);});}
   if(C.gem){pm(PS,'a98a3c',0,.71,.112,.03,.03,.01);pm(PS,C.gem,0,.71,.118,.021,.021,.01);}
   if(C.abs){[.54,.6,.66].forEach(y=>{pm(PB,'b08a62',0,y,.124,.006,.05,.01);[1,-1].forEach(q=>pm(PB,'b08a62',q*.04,y-.027,.12,.07,.005,.01));});}
+  if(C.shield){const sg=Math.sign(aS[1].position.x||-1),g=new THREE.Group();g.position.set(sg*.1,-.5,.05);
+    const d=(c,r,t,z)=>{const m=new THREE.Mesh(PC,mt(c));m.scale.set(r,t,r);m.rotation.z=Math.PI/2;m.position.x=sg*z;g.add(m);};
+    d('e0b84a',.25,.018,0);d('2a5ab8',.21,.02,sg*.004);d('e0b84a',.05,.026,sg*.006);
+    for(let k=0;k<4;k++){const m=new THREE.Mesh(PB,mt('e0b84a'));m.scale.set(.026,.4,.012);m.rotation.x=k*Math.PI/4;m.position.x=sg*.012;g.add(m);}
+    g.rotation.y=sg*.15;aS[1].add(g);}
   if(C.spear){const hd=new THREE.Group();hd.position.set(.03,-.64,.05);
     const sh=new THREE.Mesh(PC,mt('8a5a2a'));sh.scale.set(.016,1.9,.016);hd.add(sh);
     const tp=new THREE.Mesh(PK,mt(C.spear));tp.scale.set(.045,.22,.045);tp.position.y=1.06;hd.add(tp);
@@ -4639,6 +4654,8 @@ function menuTab(t){
 // ===== PATCH NOTES =====
 // Para cada versão nova: adicione um objeto NO TOPO da lista (v = número, t = título, i = itens).
 const PATCHES=[
+  {v:'v36',t:'Athena e Agente fiéis',i:['🔱 Athena redesenhada: cabelo azul curto (chanel), capacete dourado com crista rosa, asas douradas, escudo redondo azul e dourado, braceletes e cinto dourados, sandálias azuis.','💇 Franja de todas as skins agora cola na cabeça, sem ficar afastada.','🔫 Agente Sobrevivente redesenhado: cabelo castanho com franja repartida, camiseta preta com alça preta, luvas pretas e escopeta nas costas.']},
+  {v:'v35',t:'Athena, Coliseu e Agente',i:['🔱 Novo mapa secreto: Coliseu de Athena. Reúna as 6 pedras com as letras de ATHENA e os 5 ramos de oliveira, depois vá ao círculo dourado no centro.','⚔️ Nova luta: Athena, a deusa do Coliseu, com cutscene de entrada.','🎁 Vencer Athena dá 5% de chance de ganhar a skin Athena (repetida rende +100 🎈).','😇 Athena agora aparece em "Divindades derrotadas".','🔫 Nova skin: Agente Sobrevivente, com escopeta nas costas e pistola na cintura.']},
   {v:'v29',t:'Bob Verde',i:['🟢 Nova skin: Bob Verde (cabelo loiro curto com franja e agasalho verde).']},
   {v:'v28',t:'Gravata Preta',i:['👔 Nova skin: Gravata Preta (camisa branca, gravata preta e short preto).']},
   {v:'v27',t:'Atleta Verde',i:['🟢 Nova skin feminina: Atleta Verde (agasalho verde com listras).']},
