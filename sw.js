@@ -2,7 +2,7 @@
    - guarda o jogo no aparelho para abrir offline
    - o jogo carrega do cache e atualiza em segundo plano (a nova versão vale na próxima abertura)
    - conexões do modo online (PeerJS) passam direto, sem cache */
-const VERSAO = 'palhaco-v39';
+const VERSAO = 'palhaco-v40';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png'];
 const CDN = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
