@@ -1,8 +1,8 @@
-/* MYTHORIA - service worker (v42)
+/* MYTHORIA - service worker (v47)
    - guarda o jogo no aparelho para abrir offline
    - o jogo carrega do cache e atualiza em segundo plano (a nova versão vale na próxima abertura)
    - conexões do modo online (PeerJS) passam direto, sem cache */
-const VERSAO = 'mythoria-v42';
+const VERSAO = 'mythoria-v47';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png'];
 const CDN = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
